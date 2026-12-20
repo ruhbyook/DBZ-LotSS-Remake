@@ -211,7 +211,11 @@ if ($ReleaseZip) {
     Get-ChildItem -LiteralPath $taskOutput | Where-Object {
         $_.Name -notin @('RemakePc.exe','README.md') -and $_.Extension -notin @('.cmd','.bat')
     } | Copy-Item -Destination $game.FullName -Recurse
-    Copy-Item -LiteralPath (Join-Path $taskOutput 'README.md') -Destination $package
+    # The ZIP keeps notices under Game and source examples on GitHub.
+    $readme = Get-Content -LiteralPath (Join-Path $taskOutput 'README.md') -Raw
+    $readme = $readme.Replace('](NOTICE.md)', '](Game/NOTICE.md)')
+    $readme = $readme -replace '\]\((examples/|src/|tests/|schemas/|tools/)', '](https://github.com/ruhbyook/DBZ-LotSS-Remake/tree/main/$1'
+    Set-Content -LiteralPath (Join-Path $package 'README.md') -Value $readme -NoNewline -Encoding utf8
     $report = Join-Path $taskFixtures 'launcher-check.json'
     $check = Start-Process -FilePath $launcher -ArgumentList @('--verify-install', "`"$report`"") -WorkingDirectory $package -WindowStyle Hidden -PassThru -Wait
     if ($check.ExitCode -ne 0 -or -not (Get-Content -LiteralPath $report -Raw | ConvertFrom-Json).Passed) {
