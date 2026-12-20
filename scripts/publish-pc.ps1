@@ -59,7 +59,10 @@ if ($AudioPack) {
 }
 Copy-Item -LiteralPath (Join-Path $taskRoot 'NOTICE.md') -Destination (Join-Path $taskOutput 'NOTICE.md')
 Copy-Item -LiteralPath (Join-Path $taskRoot 'README.md') -Destination $taskOutput
-Copy-Item -LiteralPath (Join-Path $taskRoot 'licenses') -Destination $taskOutput -Recurse -Force
+$licenseFolder = Join-Path $taskOutput 'licenses'
+Get-ChildItem -LiteralPath (Join-Path $taskRoot 'licenses') -File | Where-Object {
+    -not $FrameworkDependent -or $_.Name -ne 'windowsdesktop-LICENSE.txt'
+} | Copy-Item -Destination $licenseFolder -Force
 
 $taskMods = Join-Path $taskOutput 'mods'
 New-Item -ItemType Directory -Path $taskMods | Out-Null

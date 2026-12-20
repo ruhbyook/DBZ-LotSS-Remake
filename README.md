@@ -7,8 +7,7 @@ of it with LotSS Studio and share it as a mod.
 No emulator, ROM or separate firmware is needed. The game, Studio and three
 example projects come in one download.
 
-*An unofficial fan project, not affiliated with or endorsed by the original
-game's publisher or rights holders. See [About](#about).*
+*Unofficial fan project. No affiliation with or endorsement by the original publisher or rights holders.*
 
 ## Play
 
@@ -18,7 +17,7 @@ Choose **Full** for everything included, or **Lite** if you already have the .NE
 Extract the whole ZIP and double-click **LotSS Launcher.exe**. Keep the **Game** folder next to it.
 Choose **Play Campaign**, **Play a Mod**, or **Open Studio**.
 
-![LotSS launcher](https://github.com/ruhbyook/DBZ-LotSS-Remake/releases/download/v1.5.4/Launcher.png)
+![LotSS launcher](https://github.com/ruhbyook/DBZ-LotSS-Remake/releases/download/v1.5.5/Launcher.png)
 
 | Action | Key |
 | --- | --- |
@@ -51,7 +50,7 @@ and training, characters, sprites, attacks, cutscenes, stats and audio. Press
 **F5** to playtest with separate saves, and **Test here** to start at a map,
 an event or a single fight.
 
-![LotSS Studio map and event editor](https://github.com/ruhbyook/DBZ-LotSS-Remake/releases/download/v1.5.4/Studio-Maps.png)
+![LotSS Studio map and event editor](https://github.com/ruhbyook/DBZ-LotSS-Remake/releases/download/v1.5.5/Studio-Maps.png)
 
 When it is ready, **Export ZIP** packs the project into one file. Players add
 it with **Install ZIP** in Studio, then choose it under **Play a Mod**. Installing a newer
@@ -152,15 +151,8 @@ The game builds from `LotssIndependentPc.sln`.
 
 </details>
 
-## About
-
-LotSS is an unofficial fan project based on *Dragon Ball Z: Super Saiya
-Densetsu* (Legend of the Super Saiyan). It is not affiliated with or endorsed
-by the original game's publisher or rights holders. Dragon Ball names and the
-original game's artwork, dialogue and music belong to their respective owners;
-the project's licenses do not cover them.
-
-The code is MIT licensed, except files marked GPL-3.0-only. See
-[NOTICE.md](NOTICE.md) for attribution and distribution terms.
+## Support
 
 For bug reports, include the release version and steps to reproduce the issue.
+
+[Licenses and credits](NOTICE.md)
