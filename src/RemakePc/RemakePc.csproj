@@ -3,6 +3,7 @@
     <TargetFramework>net8.0-windows</TargetFramework><OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms><ImplicitUsings>disable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile><RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationIcon>LotSS.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>

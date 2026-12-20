@@ -58,6 +58,7 @@ internal sealed partial class PcGameHost(PcContent? initialContent,string audioP
         Raylib.SetConfigFlags(ConfigFlags.ResizableWindow | ConfigFlags.VSyncHint);
 #endif
         Raylib.InitWindow(1280, 800, "Dragon Ball Z | Legend of the Super Saiyan");
+        unsafe { PcWindowIcon.Apply((nint)Raylib.GetWindowHandle()); }
         Raylib.SetWindowMinSize(960, 600);
         Raylib.SetExitKey(KeyboardKey.Null);
         Raylib.SetTargetFPS(60);

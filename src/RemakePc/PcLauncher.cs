@@ -19,6 +19,7 @@ internal sealed partial class PcLauncher : Form
     internal PcLauncher(string directory, bool startFullscreen = false)
     {
         this.directory = directory;
+        Icon = PcWindowIcon.App;
         Text = "DBZ LotSS Remake";
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;

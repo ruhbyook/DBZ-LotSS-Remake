@@ -17,6 +17,7 @@ internal sealed class PcStudioLoading : Form
 
     private PcStudioLoading()
     {
+        Icon = PcWindowIcon.App;
         Text = "Opening LotSS Studio";
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.CenterScreen;
@@ -32,7 +33,7 @@ internal sealed class PcStudioLoading : Form
     private static Task<PcContent> Read(string path, Action<PcContentStage> report) =>
         Task.Run(() => Program.LoadGameContent(path, report));
 
-    internal static bool Open(string path, PcContent? current = null, bool playing = false, string? initial = null)
+    internal static bool Open(string path, PcContent? current = null, bool playing = false, string? initial = null, PcLauncherStartup? startup = null)
     {
         // F4 can borrow the base game, but an active mod needs a clean content pack.
         bool borrow = current != null && current.Mod == null;
@@ -61,14 +62,18 @@ internal sealed class PcStudioLoading : Form
                 splash.Shown += (_, _) =>
                 {
                     splash.Refresh();
-                    loading = borrow ? Task.FromResult(current!) : Read(path, value => splash.stage = (int)value);
+                    loading = borrow ? Task.FromResult(current!) : startup?.Take() ?? Read(path, value => splash.stage = (int)value);
                     if (loading.IsCompleted) Finish();
                     else frames.Start();
                 };
                 frames.Tick += (_, _) =>
                 {
                     if (loading!.IsCompleted) Finish();
-                    else splash.Invalidate();
+                    else
+                    {
+                        if (startup != null && (int)startup.Stage > splash.stage) splash.stage = (int)startup.Stage;
+                        splash.Invalidate();
+                    }
                 };
                 if (splash.ShowDialog() != DialogResult.OK) return false;
                 if (error != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
@@ -86,7 +91,7 @@ internal sealed class PcStudioLoading : Form
     }
 
     // Alt+F4 may close the splash while the worker still owns the archive.
-    private static void Release(Task<PcContent> loading)
+    internal static void Release(Task<PcContent> loading)
     {
         if (loading.IsCompletedSuccessfully) loading.Result.Dispose();
         else _ = loading.ContinueWith(t =>

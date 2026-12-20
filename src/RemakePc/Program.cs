@@ -234,6 +234,7 @@ internal static partial class Program
 #if LOTSS_CHECKS
             if (RunChecks(args, contentPath)) return;
 #endif
+            using var startup = new PcLauncherStartup(contentPath);
             bool launcher = args.Length == 0 || args is ["--launcher"];
             if (launcher || args is ["--studio"] or ["--studio", _])
             {
@@ -243,13 +244,14 @@ internal static partial class Program
             if (launcher)
             {
                 using var menu = new PcLauncher(PcModTools.ModsDirectory, PcDisplay.Read());
+                menu.Shown += (_, _) => startup.Start();
                 if (menu.ShowDialog() != DialogResult.OK) return;
                 args = menu.Arguments;
                 if (args is not (["--studio"] or ["--studio", _])) PcDisplay.LauncherChoice = menu.StartFullscreen;
             }
             if (args is ["--studio"] or ["--studio", _])
             {
-                PcStudioLoading.Open(contentPath, initial: args.Length == 2 ? args[1] : null);
+                PcStudioLoading.Open(contentPath, startup: startup, initial: args.Length == 2 ? args[1] : null);
                 return;
             }
             PcModTrial? trial=null;
@@ -415,7 +417,7 @@ internal static partial class Program
                 return;
             }
             if (!launcher) Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
-            if (!playtest && PcGameHost.TryIntro(contentPath, selectedMod, noMods)) return;
+            if (!playtest && PcGameHost.TryIntro(contentPath, selectedMod, noMods, startup)) return;
             var loaded = PcStartupScreen.Load(contentPath, selectedMod, noMods);
             if (loaded is null) return;
             using var gameContent = loaded.Value.Content;

@@ -32,6 +32,11 @@ try {
         $taskPath = Join-Path $taskRoot $taskName
         if ((Get-Item -LiteralPath $taskPath).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Unexpected linked input: $taskName" }
         $taskBytes = [IO.File]::ReadAllBytes($taskPath)
+        # Only the reviewed Windows application icon may contain binary data.
+        if ($taskName -ceq 'src/RemakePc/LotSS.ico' -and
+            (Get-FileHash -LiteralPath $taskPath -Algorithm SHA256).Hash -eq '727992A6BF9CB19D4B0FADB3EBFF15652353D64A71EB147F7B2A364B30B5DA83') {
+            continue
+        }
         if ($taskBytes -contains [byte]0) { throw "Binary source-tree input: $taskName" }
         $taskText = [Text.Encoding]::UTF8.GetString($taskBytes)
         if ($taskText -match '(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)') {

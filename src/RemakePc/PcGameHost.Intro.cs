@@ -53,7 +53,11 @@ internal sealed partial class PcGameHost
         var pixels = intro.Player.RenderForDisplay(intro.Artwork);
         var milliseconds = clock.Elapsed.TotalMilliseconds;
         if (intro.Audio == null) throw new InvalidDataException("No intro music.");
-        using var original = Program.LoadGameContent(path);
+        using var startup = new PcLauncherStartup(path);
+        startup.Start();
+        using var original = startup.Take()!.GetAwaiter().GetResult();
+        if (startup.Take() != null || startup.Stage != PcContentStage.Validation)
+            throw new InvalidDataException("Launcher preload handoff failed.");
         var reference = new PcTitleSequence(original.TitleSequence());
         for (int i = 0; i <= 180; i++)
         {
@@ -104,7 +108,7 @@ internal sealed partial class PcGameHost
             Handoff = true, GameplayPrepared = true, original.Identity };
     }
 
-    internal static bool TryIntro(string path, string? selected, bool disabled)
+    internal static bool TryIntro(string path, string? selected, bool disabled, PcLauncherStartup startup)
     {
         var intro = ReadIntro(path);
         if (intro == null) return false;
@@ -124,11 +128,13 @@ internal sealed partial class PcGameHost
             foreach (var cue in PcAudioCues.RequiredMusic.Concat(new[] { "menu-open", "menu-open-2", "victory" }))
                 _ = intro.Audio.Clip(cue).Samples;
         });
-        var loading = Task.Run(() =>
+        var pending = startup.Take();
+        var loading = Task.Run(async () =>
         {
-            var game = PcModTools.LoadPlayable(path, selected, disabled);
+            var game = pending == null ? Program.LoadGameContent(path) : await pending.ConfigureAwait(false);
             try
             {
+                PcModTools.ApplySelected(game, PcModTools.ModsDirectory, selected, disabled);
                 if (PcModTools.SaveDirectory(game) != profile) throw new InvalidDataException("Mod changed during startup.");
                 music.GetAwaiter().GetResult();
                 if (intro.Audio != null) ValidateAudioBank(game, intro.Audio, deferSamples: true);
@@ -169,7 +175,12 @@ internal sealed partial class PcGameHost
                     if (host.Button("Load", 990, 24)) load = false;
                 }
                 host.DrawGameScreen(intro.Player.RenderForDisplay(intro.Artwork));
-                if (mods || start || load.HasValue) host.Text("Loading game...", 30, 735, 16);
+                if (mods || start || load.HasValue)
+                {
+                    var dots = new string('.', 1 + (int)(Raylib.GetTime() * 4 % 3));
+                    Raylib.DrawRectangle(542, 680, 196, 44, Back);
+                    host.Text("Loading game" + dots, 565, 690, 20);
+                }
                 host.ui.End();
                 Raylib.EndDrawing();
             }

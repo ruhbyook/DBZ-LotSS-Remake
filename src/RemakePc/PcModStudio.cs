@@ -53,6 +53,7 @@ internal sealed partial class PcModStudio : Form
     {
         content = game; inGame = playing; this.standalone = standalone;
         library = new(projectRoot ?? PcModTools.ModsDirectory, game.CampaignData);
+        Icon = PcWindowIcon.App;
         Text = "LotSS Studio   /   DBZ LotSS Remake";
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.None; Font = Body; BackColor = Ink; ForeColor = TextColor;
