@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/RemakePc/PcInstallVerification.cs" Link="HostChecks/PcInstallVerification.cs" />
+    <Compile Include="../../src/RemakePc/PcInstallVerification.NativeKi.cs" Link="HostChecks/PcInstallVerification.NativeKi.cs" />
+    <ProjectReference Include="../../src/RemakeRuntime/RemakeRuntime.csproj" />
+    <ProjectReference Include="../../tools/RemakeDataCompiler/RemakeDataCompiler.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+name: Game bug
+description: Report a gameplay, desktop or build issue. Do not attach ROMs or private saves.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Build or commit and Windows version

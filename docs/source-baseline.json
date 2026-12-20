@@ -1,0 +1,1688 @@
+{
+  "format": "lotss-standalone-source-baseline-1",
+  "baseline": "Local playable63,2026-10-24",
+  "scope": "Original product/native/vendor/license source baseline with reviewed independent amendments. Entries with originalSha256 preserve their original source hash and link the documented amendment. No ROM/save/artifact data.",
+  "files": [
+    {
+      "path": "licenses/GPL-3.0-only.txt",
+      "bytes": 35129,
+      "sha256": "605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad"
+    },
+    {
+      "path": "licenses/raylib-cs-Zlib.txt",
+      "bytes": 854,
+      "sha256": "c403bf3693e2a8a260657f65b826c2c4781398787c5664389d7b50cf0ed3caab"
+    },
+    {
+      "path": "licenses/raylib-Zlib.txt",
+      "bytes": 877,
+      "sha256": "882a5a819cf562aa3583aae3af3f2211dda15c63de9fc8cc4b399a2f9e78d799"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionKiConsumption.cs",
+      "bytes": 902,
+      "sha256": "929592002b6bfb93c25b5e286665be0b1fbecf2d0b5f4565476b253d3e40b336"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionListDisplayIterator.cs",
+      "bytes": 1958,
+      "sha256": "37ef52039f86d80d5d4a029078dbc1dac0cc2ccb16159fca59917fdbf2e78282"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionListEntry.cs",
+      "bytes": 654,
+      "sha256": "e99c5152aadd0ca708541a8f7d9cf7b8b64bc21bd84a7670563e1bf6fa8db303"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionOptionList.cs",
+      "bytes": 495,
+      "sha256": "76c90a21322eacbd1169361c1b23b700ab2f938f89b10e544e89376f4292bce5"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionRefreshGate.cs",
+      "bytes": 2767,
+      "sha256": "ac62a2e23ccf30851218e9e96a6d5ca16ec43757da8ee551cf5f7a2247d9044d"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionResolverContext.cs",
+      "bytes": 988,
+      "sha256": "e66ab9ae092f4b6c28a8b257b852cb8fca9107134c5cc2e3a6c95e20d8c935ec"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionResolverContextState.cs",
+      "bytes": 235,
+      "sha256": "0028b771d5120e9dd39a74abba15a9c3ae783392d36f664c962a912c743833c1"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionResolverState.cs",
+      "bytes": 1153,
+      "sha256": "5cd8018ee43641edc9b80df2e9f7f1e16671b7fe1ac5f65919142995c7f70096"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionSelectionCatalog.cs",
+      "bytes": 568,
+      "sha256": "c99f6005dc1a2685452d8700a275faf048391aea0f3b8ed43b80da7048848d4a"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionSelectionResult.cs",
+      "bytes": 673,
+      "sha256": "e2514980c7c186ffb1e012fabde9f0d677383b20c62c5736ebd41d7d14c9f611"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionSelector.cs",
+      "bytes": 2329,
+      "sha256": "fedd7f09aa8894f87c812ebaa25d9fc042e84ad31d64c8c59a753fc799846c19"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionVariantExpander.cs",
+      "bytes": 1833,
+      "sha256": "1dcc8955a5bbb3e21206a75358728bbe92af2099e3cefd7decf32ee211fb79e1"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ActionVariantResult.cs",
+      "bytes": 421,
+      "sha256": "854f5ae0914234b1b55ddff5bcf3b638d471f5769bb8d59c713ea327f91f2fab"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/BpRatioOverrideSelector.cs",
+      "bytes": 1253,
+      "sha256": "849c673be14b3ff361bf804737b254cf443242cdd7eee38028e1bebea66943d1"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/ExtractedActionResolver.cs",
+      "bytes": 10554,
+      "sha256": "281f1a4fad7ee5108e197a1ee17c1c13783c44a82e83c8b47db7883564b91b27"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/IActionResolver.cs",
+      "bytes": 169,
+      "sha256": "886626607164d46a4c7d48728993563ece39c7faa173c453a66b1d6073ddb3be"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/IdentityActionResolver.cs",
+      "bytes": 365,
+      "sha256": "1d01c84f277a07a1243e384af78933c444148b3c3d29a3ac4f2ae1f539d5262c"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/NormalPhysicalEffectSelector.cs",
+      "bytes": 12753,
+      "sha256": "bd57f3e502a66b18c19b502f5465cf608931d753765e9ecf5d7df3dc8296f0fc"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Actions/OriginalActionCursor.cs",
+      "bytes": 2255,
+      "sha256": "a117c9befb6f47275f6325de504fd76b3fb53fc93b852a6261af8851c15fef55"
+    },
+    {
+      "path": "src/RemakeCore/Battle/BattleModeFlags.cs",
+      "bytes": 2623,
+      "sha256": "1d59846d49e89a2b8f99c77ef3d95a7b9c65b2615b99c83782a177f2e33e89c6"
+    },
+    {
+      "path": "src/RemakeCore/Battle/BattleRecord.cs",
+      "bytes": 2621,
+      "sha256": "b799c1b5c6c4adbc57b98147b61d495a118f727020a9d76721f856ddd5686568"
+    },
+    {
+      "path": "src/RemakeCore/Battle/BattleRecordFlags.cs",
+      "bytes": 2652,
+      "sha256": "dcb1f88e2dc0aef8a70fe6c1024fae1690c3b9d1416c28ff0e5cdfbaf5da21b4"
+    },
+    {
+      "path": "src/RemakeCore/Battle/BattleRecordLifecycle.cs",
+      "bytes": 1807,
+      "sha256": "42884a645c54b5b27d104f953872d85ddab1595894b82e19a0d0d3c8f27db34f"
+    },
+    {
+      "path": "src/RemakeCore/Battle/BattleRecordSnapshot.cs",
+      "bytes": 5515,
+      "sha256": "860b1ca5a86cf299622f24daa7b91b379b74b5a9e39c86761531d293e8f73a16"
+    },
+    {
+      "path": "src/RemakeCore/Battle/BattleSide.cs",
+      "bytes": 91,
+      "sha256": "c91dee24633ffc850ac2ac65d850353a9437f1b37e1503b23226c3c4c783f075"
+    },
+    {
+      "path": "src/RemakeCore/Battle/BattleState.cs",
+      "bytes": 2147,
+      "sha256": "2238a85a3d8aa8b2de38b6579492b896b452627cd4b804cb91d00061ab713859"
+    },
+    {
+      "path": "src/RemakeCore/Battle/BodySwitchPresentationIdentity.cs",
+      "bytes": 989,
+      "sha256": "71afc98792373f0b4bfe01b0a4b47f43e04c682bfde17bd8037220758d5d9bc6"
+    },
+    {
+      "path": "src/RemakeCore/Battle/BodySwitchRecordFields.cs",
+      "bytes": 1849,
+      "sha256": "77a43683285b488b79f436b9188e0a812f3173d3419cbdff924575bf276697a5"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/ActionPropertyFlagConsumer.cs",
+      "bytes": 940,
+      "sha256": "49b4f8271295d81239d767da3aea8ed6b2b2e77af24e8ebe824d77b164a573b1"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/ActionPropertyFlagResult.cs",
+      "bytes": 524,
+      "sha256": "6fe8d32a409463b1a7318a77c451fa45c8d8ca69cfe8a4d3c2957b3716df71b2"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/AttackScaleSetup.cs",
+      "bytes": 902,
+      "sha256": "c6eaf2cd936aa8485934130d534b2ac1673ed1a9fab020374ae070f1c9cc0667"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/BattleResultAccumulator.cs",
+      "bytes": 1360,
+      "sha256": "702ec4e7b9adea8f858593d98c492f98bda683262edc2dd103085e67a09c60cd"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/BattleResultState.cs",
+      "bytes": 1174,
+      "sha256": "f8ae88ac05f66204dfc9dbbfa63f72a8d904ef425660ec1782c06a29fe2492f7"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DamageExchangeSlot.cs",
+      "bytes": 126,
+      "sha256": "fe10714267b39921bf7da539e7668bb500dce3ea192125e05203c1b30b342c0f"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DamageFormula.cs",
+      "bytes": 3343,
+      "sha256": "133fbdc29f9af0e7e2daaf253f6b6d6373f09cde5b10ad35f09bc61243f0d7e8"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DamageFormulaEntry.cs",
+      "bytes": 108,
+      "sha256": "3f55a90316163e409af7871cdea65d395749af0379ab2d416292788775a15735"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DamageFormulaInput.cs",
+      "bytes": 662,
+      "sha256": "5dba4bd1805219a1b986afddc046b9ad150f4867b047cb6effade3245e7b12f1"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DamageFormulaResult.cs",
+      "bytes": 706,
+      "sha256": "e343614b86fddc5f226c25d0474e01b86e8d785f3ed21ffaf3783254e6516659"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DamageSideSkip.cs",
+      "bytes": 1065,
+      "sha256": "265c6e2cc27af034f574dfe63ad0261b5cafcdc8c213f46fe6ec191478560ff5"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DamageSideSkipMode.cs",
+      "bytes": 180,
+      "sha256": "d215fc9b25a367ae5c9170cf38d3e40254b81946a780ede73476d39d42db805f"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DamageSkipMask.cs",
+      "bytes": 166,
+      "sha256": "3e7394848dc20f0e412e18ad136475f7958ec33e6404c6376bced611f321a14d"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DefeatedPartyQueue.cs",
+      "bytes": 1591,
+      "sha256": "410f44f3f95e94c07cfc17e07e0ecd87bd2e4a55aff02ec6d92fc44fb7d6d4e0"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DefeatedPartyScenarioTransition.cs",
+      "bytes": 1021,
+      "sha256": "a637d1cd2abc094bccfd58afdee961da4e1412d4cc9f0b683d1095932940a36a"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DefeatedPartyVisualActors.cs",
+      "bytes": 174,
+      "sha256": "5fa8b75d557920f9b266daaf7aef2e88d04c64f788d4b56c8f1c65b73ee54195"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/DemonWavePrepass.cs",
+      "bytes": 544,
+      "sha256": "26f625037031f4329c354a82368f47f80c7dd34ae00bed2c6a7ab39cbe44eba3"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/KoSideMarker.cs",
+      "bytes": 982,
+      "sha256": "24621d230e9155b6a1026f2d63bf2a20a41ef2c9478209260e8d3ff50fd1c169"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/KoSideMarkerState.cs",
+      "bytes": 140,
+      "sha256": "6ceb4471f6eb6ec120d4e444bf59ef953291dafb6f80c3bdc9ffadffd4caae50"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/PostDamageController.cs",
+      "bytes": 9255,
+      "sha256": "d76705633eda0fe52a5eb6c14eefd962d44a0d5b5854f5b84d030b1a86cd734d"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/PostDamageInput.cs",
+      "bytes": 390,
+      "sha256": "4c2fbd5a90de9f9e6ca65caeeb19137df27b5f73f9c14953670cea4105ac3848"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/PostDamagePresentation.cs",
+      "bytes": 344,
+      "sha256": "687c4f0e15b1e1fb468f45fb565a96105c2de5ac9ec4ee608081f3b1545e4690"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Damage/PostDamageResult.cs",
+      "bytes": 988,
+      "sha256": "43780304ef70df9adfbd78af5604e2fb9906b51787a22ecc9f4351794a1db730"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Events/BattleActorRef.cs",
+      "bytes": 120,
+      "sha256": "db1f2b83d1fe9bec33e00d22bee069a9d185610ad533a3a0ffefea76102468b6"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Events/BattleTurnEvent.cs",
+      "bytes": 2111,
+      "sha256": "21fbbd68e33d5608e4032bc077431fadb6794f7e0fe1e6df19f38bf7ca346211"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Events/BattleTurnEventKind.cs",
+      "bytes": 301,
+      "sha256": "31407dd1eecdd037ffe1f541f2084d10e7a5bac1fd191b428798a43587487542"
+    },
+    {
+      "path": "src/RemakeCore/Battle/OriginalAutomaticTarget.cs",
+      "bytes": 5547,
+      "sha256": "722f79519c62e7782912bf0c0a1b7b17840e55ae62ddea159d416d5eb284e1d0"
+    },
+    {
+      "path": "src/RemakeCore/Battle/OriginalTargetFallback.cs",
+      "bytes": 1252,
+      "sha256": "d9d78b33227f46cc281efecc9725f060ff5fff3e0172a9f54f9cfb301d7a7e03"
+    },
+    {
+      "path": "src/RemakeCore/Battle/OriginalTurnPriority.cs",
+      "bytes": 2580,
+      "sha256": "7d427403cb76639caad7ea104068c9200b247ae86f1502e339eca9893e232a73"
+    },
+    {
+      "path": "src/RemakeCore/Battle/PhysicalFollowUpGate.cs",
+      "bytes": 2499,
+      "sha256": "e17c96e87eb598a7d4e851eba195bf6c0b9f31e665d2c2c0f429ff2979c78f53"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Power/CardBattlePower.cs",
+      "bytes": 2754,
+      "sha256": "f75e304803531f47ef4b18501992746858be297ed9b7f23fd266404c5bd82eba"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Power/CardSetupGenerator.cs",
+      "bytes": 3852,
+      "sha256": "9d1983056423b845d8d2ce92ee0696f5468ebd79e9f7250c296eb94d9f70adab"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Power/CompactCardEntry.cs",
+      "bytes": 2708,
+      "sha256": "4adea5f8ea186ce38c9f73151658a63426f9779e2176277ad84f179304b0917f"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Power/CompactCardManager.cs",
+      "bytes": 13276,
+      "sha256": "2fe1bcff3c5c711a8f0b493dfd9e264ea11101363a614b657be79b2f6555a61c"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Power/EnemyBattlePowerSetup.cs",
+      "bytes": 1279,
+      "sha256": "9195230a40e57e4580762ba3e81bcd90071c7c26b7fd5d50fab632a70e5cde19"
+    },
+    {
+      "path": "src/RemakeCore/Battle/RepeatedTargetState.cs",
+      "bytes": 620,
+      "sha256": "1455984c4a3e7be3d858847dcd6667597a3730569a56125bff239129982eeb8c"
+    },
+    {
+      "path": "src/RemakeCore/Battle/RoundMenuReset.cs",
+      "bytes": 2574,
+      "sha256": "3c003d4d3824c459ced62bf07f6674212f70a7c4d8d8ba669e2b75fe8643e18c"
+    },
+    {
+      "path": "src/RemakeCore/Battle/StatusCounterMechanics.cs",
+      "bytes": 1008,
+      "sha256": "b4a938055528fd01cf6b77e7aba72310f3fd428a680c4145bf9d7688936c9bd6"
+    },
+    {
+      "path": "src/RemakeCore/Battle/StatusTurnResult.cs",
+      "bytes": 195,
+      "sha256": "667439e586c3ee8aa1b9be1862982b8d4edec0737d298dbae5e2167b25b56452"
+    },
+    {
+      "path": "src/RemakeCore/Battle/TurnControl.cs",
+      "bytes": 2222,
+      "sha256": "5cf6dac4c174ec60c84c8f5407f1a2f2e42045d08e5cc6ddc94b64dfb8bdf64d"
+    },
+    {
+      "path": "src/RemakeCore/Battle/TurnPrioritySelection.cs",
+      "bytes": 980,
+      "sha256": "a6b0d36f50f4798db1e506b332736e1ceba57bc590f6cecc1e27570693ecc07e"
+    },
+    {
+      "path": "src/RemakeCore/Battle/TurnPrioritySelector.cs",
+      "bytes": 5812,
+      "sha256": "2802da30bf9cf78bd971c9428693aa65bb049c9735e9f83ff7d56e8823d94f59"
+    },
+    {
+      "path": "src/RemakeCore/Battle/TurnProgression.cs",
+      "bytes": 1664,
+      "sha256": "edccdbd31ec9a50e977f3278ba7470b54843505a81667ea5c8b3e0cc3dec43f2"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Turns/BattleTurnOptions.cs",
+      "bytes": 574,
+      "sha256": "9527f704b168add80bfead4b2df6f368235a1590637c75967ba63e87ac794101"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Turns/BattleTurnResult.cs",
+      "bytes": 1162,
+      "sha256": "28a366bfbfe30a67c8d4d8b882b510ee7db9adb44960acfd256bbcdfb9f4cf57"
+    },
+    {
+      "path": "src/RemakeCore/Battle/Turns/BattleTurnRunner.cs",
+      "bytes": 8305,
+      "sha256": "913bf2fcd39f22fa7f4bad2ef90c8dbf3ff75b2cdfc2325ada9e2a0bb7fcaa52"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentActionChoice.cs",
+      "bytes": 911,
+      "sha256": "eacf9b9983ea52fd2ccf381600eec15ae9ffb777b8951c3ee5a414383c643848"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentActionExecutionOptions.cs",
+      "bytes": 413,
+      "sha256": "530575866d75bd88c779b57fd0f685abb9dee3ec47d95ae0156d162b9ba7b70f"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentActionExecutionResult.cs",
+      "bytes": 1104,
+      "sha256": "f4a4ef4f2dcfd4173e680e3297108ae4f166c41344074280066e198a2186e4f5"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentActionExecutor.cs",
+      "bytes": 12425,
+      "sha256": "8216e1536b6fa4ad1eef638c9cd4df2db01ad3f85db3e64950dd3ba0e6c6eaf4"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentAssetAuditEntry.cs",
+      "bytes": 353,
+      "sha256": "d4bba9b3b50e108a0e101f5390a2e339fd1f27b4b43113ec958850cbf5849712"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentAssetAuditor.cs",
+      "bytes": 525,
+      "sha256": "b7b868fe42f1593512db9614dca4119480de202bdd99efcadb572ac0e3f32e5e"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentAssetAuditReport.cs",
+      "bytes": 541,
+      "sha256": "2e1dec588668cbe0265b4015bf005e771cb729d716a20fc27fe48fd20b912206"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentAssetResolver.cs",
+      "bytes": 4874,
+      "sha256": "e2f5c880521248d75db571a96d7a7843e2766ce549ba3190f769fe892e20c197"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleActionRequest.cs",
+      "bytes": 541,
+      "sha256": "2e65752a20ef119019c839443f8b658433fecf9d6ef12242b509146498756f6e"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleActorSnapshot.cs",
+      "bytes": 1858,
+      "sha256": "42525e061f8e7f292465f758cc0b735ec4233ee98ff320fea8b493f538094dda"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleAI.cs",
+      "bytes": 8304,
+      "sha256": "4974a68e5cf4f8cf6c25f1ef3f2de8d8c47e813066a36ab9b152c8cc5ff3a0d5"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleFactory.cs",
+      "bytes": 7078,
+      "sha256": "818b0b31ffa82f3b535611ef00980d55434a57628725d080847eed2dd349994e"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleLoopResult.cs",
+      "bytes": 958,
+      "sha256": "88a29b16d79ffd43d33cfe195f5104258b6a9c0ff7d58d990822750af6b4699d"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleLoopRunner.cs",
+      "bytes": 1050,
+      "sha256": "57109afbec4f47fb8a69e6d105e12a31b52f142a017fc9f3333ccfdb94dc383b"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleRecordSaveState.cs",
+      "bytes": 7171,
+      "sha256": "4a579c39fea5824d2ce4a65dfe1882bb9c5a7aa8865bd9e7ca5161caa476cc18"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleRoundResult.cs",
+      "bytes": 848,
+      "sha256": "6c15e5c12d110c1beca4e0d3da16701a5d4c46a1c4bb428b7671490751b27c36"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleRoundRunner.cs",
+      "bytes": 2908,
+      "sha256": "91ba37761d5d2ecfa7779e2bf6d10af4c239608c03de32db4c2298bcde0db575"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleSaveIssue.cs",
+      "bytes": 397,
+      "sha256": "3ef3a9158b4eb8614af5c7db1c23406f42b4149d6a921bfcd2a025e80a305ed2"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleSaveState.cs",
+      "bytes": 2068,
+      "sha256": "41f4e4675a7f4744038904e2d286171b4f3d5b379fd13f0f7b97802909616767"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleSaveStore.cs",
+      "bytes": 12037,
+      "sha256": "530a613b22ce61a9e17acd52a0efe883c6b5581c07c9a4631e4ed6d9aac9bd1e"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleSession.cs",
+      "bytes": 24317,
+      "sha256": "d75014cc834949e9de85e46740a5735b0c7ea4186bf87e9d8d235313f1b82a7c"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleSessionOptions.cs",
+      "bytes": 559,
+      "sha256": "4328da2108f54ed2b35d2ac62c99fa80e1242b58736d2708eb9e3f93860fa7a2"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentBattleSnapshot.cs",
+      "bytes": 677,
+      "sha256": "9ce7b54a03b0a0f83fecc26d39d367f77f13d33db889f585bca1644be832bf2e"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentCampaignDefinitions.cs",
+      "bytes": 4104,
+      "sha256": "f92f461420a8c424f03068412be8158609fda289e5b0a7a8f75514724757b7fb"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentCampaignSession.cs",
+      "bytes": 7102,
+      "sha256": "f2546a7832d7489ead6402906311572d03a2dbf72fa092cda06eac187ea7bd33"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentCampaignStepResult.cs",
+      "bytes": 446,
+      "sha256": "1b1a0f5ad91355b08ccbc443fe33ad13c2a60af4b0f42be55c1581bb4cdc074b"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentCharacterExperienceGrant.cs",
+      "bytes": 130,
+      "sha256": "80852848af889ea5404f719757c412c37d5a1596a45684b2f4603df034515792"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentCharacterProgression.cs",
+      "bytes": 3352,
+      "sha256": "1902832bb94ad6474b3c76500f681716ddba3bf4c445eb5e4e386ea9d8787b4e"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentEncounterRewardGrant.cs",
+      "bytes": 1688,
+      "sha256": "88336b1e084240a0ea307178bbff3ca95758b5ccf1876cd30b552d2a47be7490"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentEncounterRewardResolver.cs",
+      "bytes": 1795,
+      "sha256": "4e31950d55e4eacf82f6dcb02c6902f5ff758189ab39e73d4f2494ccf46584e7"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentEncounterTableResolver.cs",
+      "bytes": 2128,
+      "sha256": "344b68ad323d6ae7c33be23315ac69e3f6261ea85e9aaf72921c9da783ddb76c"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentEquipmentService.cs",
+      "bytes": 2877,
+      "sha256": "b9057ac07e1988ea236fe00ddd80f460248270c6ed160e6ff725e4366692bf3d"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentGameBattleCompletionResult.cs",
+      "bytes": 264,
+      "sha256": "664d46fe4136d41f60c742721872333e3875ad7b1ff21e1e85e45c24faca8b0d"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentGameSaveIssue.cs",
+      "bytes": 112,
+      "sha256": "7fa3cd534078e720f248025de8d7d60b8816be49c3371be35313a2fde940c93c"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentGameSaveState.cs",
+      "bytes": 747,
+      "sha256": "ecba5083a6ca17d4303a27e04e2a70675118ed208dd5fc2b7e7ebea4adc42f96"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentGameSaveStore.cs",
+      "bytes": 19739,
+      "sha256": "7768be39a66446a6ffdba10b689070cb1d3cd27922d88d08e86c84bc590fd062"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentGameSession.cs",
+      "bytes": 19185,
+      "sha256": "2ea7d8c40d0ab9b71dbf95aa1f39c80e58a0109e15eb5e239fad82b33331c984"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentGameSessionOptions.cs",
+      "bytes": 352,
+      "sha256": "1e03983631a375b9bbc694eca63a502501b34105a5a29cc556ca82c16eb078bb"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentInventorySaveState.cs",
+      "bytes": 404,
+      "sha256": "9a30da72a6f5f9a8ce3250505539fb51447f9d578477dd40983a9e587d3c8db5"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentInventoryState.cs",
+      "bytes": 9800,
+      "sha256": "c2cca940456c77135904e48d20b53b99415ed54ed56d7181b8c59807e7a029c0"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentLevelCurveResolver.cs",
+      "bytes": 2145,
+      "sha256": "1fa7e11546b3399d824189c3a48b5b82a70fccb2639ce30a725e98abe7d0d3f6"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentMapPresentationAssets.cs",
+      "bytes": 767,
+      "sha256": "afb28189a79e49ba765aef9cad3d123f9d3c6cff01451b580e032de4a0d056d0"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentMapRouteOption.cs",
+      "bytes": 684,
+      "sha256": "8c7ac42c38f22a34b4f4b7ecbd17ac33eb7b5c7c8cfdf237dd9f3fba463862b0"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentMapSaveState.cs",
+      "bytes": 346,
+      "sha256": "7c3d156eb3c7777fa89ada3a47dbbea9f2ef1ffc12485e474a7a451553c66c0f"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentMapSession.cs",
+      "bytes": 11804,
+      "sha256": "5c16a4f30311b5bf9edafe60cefa562131d42be6c54892a1c05c8baf06ce4bdd"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentMapSnapshot.cs",
+      "bytes": 1673,
+      "sha256": "4c9810e22ef29110320fc82d3422e933e7e4cd80ab11ff6d2e820c0f52b16f9f"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPack.cs",
+      "bytes": 9738,
+      "sha256": "7b97d3c2e3155272d88f87462fc06116e2d09dba3d492ee72251e46f6b030b0f"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackBundle.cs",
+      "bytes": 1197,
+      "sha256": "1dfdd0e7ab684432aa2435a18f3c47b20e23259ad76c45a80e8eb3108ed34476"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackBundleInstaller.cs",
+      "bytes": 5839,
+      "sha256": "d3ce51c0a57d549c7cf4747e2cf0064cf50dd5fd74f13083d127a8ca406bd897"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackBundleInstallResult.cs",
+      "bytes": 697,
+      "sha256": "d14715d338b8f9663bdc19abcb2e8e32080caca0ff4279f3a835d43627fa460a"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackBundleReader.cs",
+      "bytes": 2824,
+      "sha256": "b80eeadc245fdff5c74463f41b675cc8e731d09486f1be3959dcfe448a51699c"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackCatalog.cs",
+      "bytes": 2860,
+      "sha256": "7abf8c552a4d56984b274b03fcc7f8af9715dbf0fabcd9b6a580c238d1ec4eff"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackCatalogBuilder.cs",
+      "bytes": 3422,
+      "sha256": "2d4ab9df69e58be040a41a3728ec0a54eb02de99318b45f2420abfe13b6436d3"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackCatalogCharacter.cs",
+      "bytes": 1177,
+      "sha256": "6e8f8b9534d44144c8db7b96e0645355faed61588b187e2493ee53c579a0b679"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackCatalogEncounter.cs",
+      "bytes": 997,
+      "sha256": "d1e13019f8ca561a0edadc3929e8fc603bfd8b35f75b485bd54ff559891b6d4b"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackCatalogMap.cs",
+      "bytes": 865,
+      "sha256": "85862cf5f349dea2f371b5840a671e1ffe06c076085cfcec63a749e0ac15c12b"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackCatalogRuntimeId.cs",
+      "bytes": 341,
+      "sha256": "34dc9063f28d8208ca1fc016ba2a89023e392c66b16b75e94be1e07783b7813e"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackDependencyChecker.cs",
+      "bytes": 5711,
+      "sha256": "011f5ee3f1d9e5edaba74dfbb47bb1c2d19b1368d8d7f5611f80789c78e71cb2"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackDependencyIssue.cs",
+      "bytes": 648,
+      "sha256": "e48028528f18a97e02145b1c6e623d67aa629a6c14dbb9d779384a51901931d8"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackEncounterReadiness.cs",
+      "bytes": 1021,
+      "sha256": "195d6f9bdf5f7441b53e7286b5abc4c127dd4d11b2c5c1f5562bd6160f610aef"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackInstallCatalog.cs",
+      "bytes": 616,
+      "sha256": "42ea1ab1c6af028cc6a4780c5d53f355516250bed1cd2c2c43b7bad9c13a7d1e"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackInstallIssue.cs",
+      "bytes": 563,
+      "sha256": "0b4e00f4aa42494f4bfead4db934e6916caaeee53e30ab80dfcea4a9873dd494"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackInstallScanner.cs",
+      "bytes": 3741,
+      "sha256": "c4b306b2899347fdf9f5451189bf70c7368bf5f4d522608a79db0f537028977f"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackLinter.cs",
+      "bytes": 12277,
+      "sha256": "983c2e854134543963e0eda390465c7b5470ee407224faac11ca3b9deea28f9f"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackLintWarning.cs",
+      "bytes": 521,
+      "sha256": "ee5109189b6b3c0351c51628a7dea22e54948334d8d4164d50c038163cc2c35f"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackLoader.cs",
+      "bytes": 53692,
+      "sha256": "92a52b9fb10d6cf3226864e7e2794ff28db3476c7cbec8bf899dfa581c7f1a81"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackReadinessChecker.cs",
+      "bytes": 1199,
+      "sha256": "a97f0cf502624e365b7f1185895d23cb71dd7f672928ec653d0ae475ec9b0517"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackReadinessReport.cs",
+      "bytes": 1013,
+      "sha256": "bceb42dee0eefbe1da42fcaf6420b3dafb14b2ae6b23003a26781f3337c7b7f9"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackRuntimeBuilder.cs",
+      "bytes": 3798,
+      "sha256": "75be88f1624c7e075383508876409dad073aacc5f39f6961e879b264c0bae2c5"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackRuntimeCatalog.cs",
+      "bytes": 5834,
+      "sha256": "66ae797a46ce952c72c6124199d4aba7c44a4053ddd5c7cab1e20a704e4c4f13"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackTemplateReadme.cs",
+      "bytes": 5276,
+      "sha256": "4a3b7f3ab714877868f7cb98fb47adf1dff8dd901a1358d48d913254d9f8edfb"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentPackTemplates.cs",
+      "bytes": 36481,
+      "sha256": "db624218c07bd6b137209570cef1850d7f245a44d13be8c1b25ea7885318180e"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentProgressionSaveState.cs",
+      "bytes": 574,
+      "sha256": "ddf3022b3ecea874b044b1b07d488ac64a64121e492ac6e52df74e36347b754c"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentProgressionState.cs",
+      "bytes": 10444,
+      "sha256": "354d6d9cd6fea55282a7c9a158514c80922255720f08d65ad0475cb73ef6f8e7"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentRewardApplicationResult.cs",
+      "bytes": 397,
+      "sha256": "0e405cfcb719c902a0ca1255b5718c2be5ecc81072177462e2e2392f627d601f"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentShopService.cs",
+      "bytes": 4617,
+      "sha256": "2dfe3d74750e20a62cb101ef5bf6e866b106d8e32fb68424c346f9b5fadbf28b"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentShopTransactionResult.cs",
+      "bytes": 212,
+      "sha256": "5be244f32155d26fb19cf270ca27efe55abe27d32279252f11a8b33804798599"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentStatRewardGrant.cs",
+      "bytes": 183,
+      "sha256": "92853d9abfd7345e3e14dd8cf24ec450f6f55a6d061783960c369679ad9e2523"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentStoryDefinitions.cs",
+      "bytes": 2767,
+      "sha256": "16dd4bab60bc5db31b7924f05321ff664e93c5856e06af98c2bc08a58abd5741"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentStoryEvent.cs",
+      "bytes": 1423,
+      "sha256": "50049c73377e96c4f43c958df9396aa4fc9d1e2d90181daca353beab48d6a975"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentStorySession.cs",
+      "bytes": 11069,
+      "sha256": "2277f2a89212234cb53467de7372fb4492454e292b45523d5110211283830e74"
+    },
+    {
+      "path": "src/RemakeCore/Content/ContentTargetChoice.cs",
+      "bytes": 339,
+      "sha256": "ab05fc5122106f3a8af945ddda73d95f8ec58a4e90cd5eb1bdebee7e883edbbf"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/ActiveEffectContext.cs",
+      "bytes": 2449,
+      "sha256": "9bd095d432d0b9bbd5a8d1daa72bbf06e884a95fb52592aea1abf9081971f0d4"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/ContentEffectContext.cs",
+      "bytes": 700,
+      "sha256": "96454c87aae1f2e3e9bad8dc8565d0fedec2f26bd4d64aa67be6f196c4bf7685"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/ContentEffectEvent.cs",
+      "bytes": 1632,
+      "sha256": "f567379a15604bd7ddf1c784b54f883bd0e95e1310b9d0d0afc8e3a408f33970"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/ContentEffectEventKind.cs",
+      "bytes": 376,
+      "sha256": "c280b8caa4ebd22c838f61ee2bca1d1d0abdf762af49a181ad4c442018e8fc04"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/ContentEffectExecutor.cs",
+      "bytes": 120600,
+      "sha256": "cab1dcbf3a01bc234a025297e92f5c01d5aa2d18306c361c765913aa0bf5a2b4"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/ContentEffectResult.cs",
+      "bytes": 272,
+      "sha256": "9d9f6afe898de5a3d15235cb205b33b0808850cb0e601e68083868921dad4620"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectCommandDecoder.cs",
+      "bytes": 7991,
+      "sha256": "5dc5983326ff4d29916ce7b8b78467ddb3e8ffcf73569368210b29fe1121e775",
+      "originalSha256": "7178ea60160e909d3eff55797a23cac8c0cc23de1a9b6e81887b9f83b9c432af",
+      "independentAmendment": "docs/native-graphics-programs.md"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectResultBranchSelector.cs",
+      "bytes": 1326,
+      "sha256": "76bccd44e267b2f3e59f2153c08115da652115ebe36e6bdab0f9d9844c66676d"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmActorActionInterpreter.cs",
+      "bytes": 3387,
+      "sha256": "810b0cf5013b17d23aa33422d8dc3ea99bb7a0ca2108ec21d1f3f25bf71bd7b1"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmActorMovement.cs",
+      "bytes": 6304,
+      "sha256": "e3b2a7667cadf3f6bd8e82af90a43dd842de9f1fc733e395dd523b2d6d2a458a"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmBattleSlotCommandExecutor.cs",
+      "bytes": 11723,
+      "sha256": "fb6e5266ac6bde8afb5cb7b46ffdd62b23a6ba9200827d66d84681defc6462e7"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmCameraCommandExecutor.cs",
+      "bytes": 2754,
+      "sha256": "f21f16fab866c36a395f9d132eb8f3a50cebd765ff85031d18aaed9de61b263f",
+      "originalSha256": "703f91d800cd5d5ebed4b3d1cd7d0c6d4e4c8df286baba95a8f9e99d067fda7c",
+      "independentAmendment": "docs/native-graphics-programs.md"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmCameraMotion.cs",
+      "bytes": 5072,
+      "sha256": "347dc86b43dd96c888021a35d8959292ff14235a0f93e0f4b9ea5fd2d1f64ede"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmControlCommandExecutor.cs",
+      "bytes": 39103,
+      "sha256": "ce4ab7fe300c74caf7e5bdadf11a2bcc4c711448bd37b2ecdf0cf92160282467",
+      "originalSha256": "27c52af91dd8785642f6c4d3bdeee089e23262e8ddebc21ba3a2a9792f5e31b4",
+      "independentAmendment": "docs/recipient-animation-gates.md",
+      "previousQualifiedSha256": "da5d2eb137c3dde2cf0e7be5157fd0bae83fd4064f46098090488ced714bdb94",
+      "amendment": "docs/second-body-change-appearance.md"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmControlState.Memory.cs",
+      "bytes": 4265,
+      "sha256": "717a393c6537682c8ab81ca222c553356231eb03ed2f3dc2942c78c955944d12",
+      "originalSha256": "161e267f8ea1dba1faac6832b2e95adcea6a569266ded920c5f889c8839aa457",
+      "amendment": "docs/second-body-change-appearance.md"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmImpactCommandExecutor.cs",
+      "bytes": 39739,
+      "sha256": "fcaf93ac89c78571cbe4657445f71f78a31a8d299439c76e6397f4437841198b",
+      "originalSha256": "d68c11d3f6381d8a5e6b35b3443d85a8942d76d51f7e7fb9dbc179a7a59b45a5",
+      "independentAmendment": "docs/native-graphics-programs.md"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmMemory.cs",
+      "bytes": 2607,
+      "sha256": "0800b2cdab8962a7fe14912c060dc9bacabf31296b6f0e2a9e28ff41c31e05b9",
+      "originalSha256": "5242986ae20b19fba120225c82ca63797cfec28e8f532a31d51cec92da65fa2e",
+      "independentAmendment": "docs/native-graphics-programs.md"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmMessageCommandExecutor.cs",
+      "bytes": 1605,
+      "sha256": "1853d06a24ec265aee6c9ca7b3e7ad831b6ae2c061b1f294c9951775a0f42b46"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmMovementCommandExecutor.cs",
+      "bytes": 10898,
+      "sha256": "d5bc77612c35be3b1fe155da74ea0bd8a93cfb074da612651ac139bdeda1a308"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmObjectSlotCommandExecutor.cs",
+      "bytes": 7925,
+      "sha256": "3b1e4a13d8c904b47e268eb926399ec435bf6a13cb21afb51bf60f390394dc56",
+      "originalSha256": "7cd76feb129e269b79293a53ade8b5d0e55611ffed62983f249ab5e71b5ef0bb",
+      "independentAmendment": "docs/native-graphics-programs.md"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmPoseCommandExecutor.cs",
+      "bytes": 6155,
+      "sha256": "a55d63555501f08e9066f1da5722637bfd44418098937d8b9abe79b5122d06de",
+      "originalSha256": "77a778c3bc1ee5f897ff77ac9bb3566e78fd566c17320ccfe164d70830b32d91",
+      "amendment": "docs/second-body-change-appearance.md"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmPositionCommandExecutor.cs",
+      "bytes": 3339,
+      "sha256": "af7965d5fd4fbb0cb7215b2e703c53f667b57646fad4de9abbda0c7224a36e31"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmScheduler.cs",
+      "bytes": 14902,
+      "sha256": "2d8607d51658ba500f28406cf795c50bddb5863fc09c83c433645ffd6b3a8878"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmStreamBank.cs",
+      "bytes": 5737,
+      "sha256": "dd8ff1a91a8fef3c37e250d794fe52ac98089505ea7bb9f3684ace294668eda1"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/EffectVmVideoCommandExecutor.cs",
+      "bytes": 4793,
+      "sha256": "c90fdbd9e15e7ddad72916436044855ea5eb46bb3b35bd3f9d34a992f9df1a6d",
+      "originalSha256": "920a46a152acabb58b21a335ec006e8f0cbdc5d63d183b1098d3427245d3e4aa",
+      "independentAmendment": "docs/pure-animation-mask.md"
+    },
+    {
+      "path": "src/RemakeCore/Content/Effects/ImpactActorProfileTierTable.cs",
+      "bytes": 2305,
+      "sha256": "f0adabcbbaea6df97425ed6316c53838b65431e27dd5fe955d48c66f4daf84e4"
+    },
+    {
+      "path": "src/RemakeCore/Content/InstalledContentPack.cs",
+      "bytes": 1305,
+      "sha256": "94ad1a728e3311ec1028fb914ec164670e895cbf2b009377e55a1147d6364e24"
+    },
+    {
+      "path": "src/RemakeCore/Content/LotssOriginalRomExtractor.cs",
+      "bytes": 296877,
+      "sha256": "76919d244e7cc04b64cdd86988beeaa1429c6e1f2d137fc06732e2b12862868e"
+    },
+    {
+      "path": "src/RemakeCore/Content/Presentation/AssetSelectorRequest.cs",
+      "bytes": 5517,
+      "sha256": "946b0288741a9499715cf9d18f82d5d30ca43014b9b11d77dfdf0f36b8274f14"
+    },
+    {
+      "path": "src/RemakeCore/Content/Presentation/DeferredTransferFlag.cs",
+      "bytes": 1982,
+      "sha256": "9d830522e7176bddc0ec7d4f63b15612866299eb204327fd74d864d51c275854"
+    },
+    {
+      "path": "src/RemakeCore/Content/Presentation/LocalSelectorState.cs",
+      "bytes": 2554,
+      "sha256": "77667b494472b25998e8ba4f60715146151419f63b2671296cae75b8feb1eaf8"
+    },
+    {
+      "path": "src/RemakeCore/Content/ResolvedContentAsset.cs",
+      "bytes": 1788,
+      "sha256": "90246bf2fa2322fce9128dd8b97df562d41762f0720bc8601cbb954c47b26471"
+    },
+    {
+      "path": "src/RemakeCore/Random/IRandomSource.cs",
+      "bytes": 95,
+      "sha256": "ded6d8d62a3fe8f52c67be83b9675ab0e088c2e8b0dc55770a9959ef497a84eb"
+    },
+    {
+      "path": "src/RemakeCore/Random/OriginalRandomState.cs",
+      "bytes": 2040,
+      "sha256": "72e4f81fcd15c0df3eac80d8aa8cc4aaa3590592490fce266211fc7da3189e98"
+    },
+    {
+      "path": "src/RemakeCore/Random/SequenceRandomSource.cs",
+      "bytes": 558,
+      "sha256": "d88299ac173bc66ea53f7c1710748494429b0ab51fd38f28dfcf26434a3c1303"
+    },
+    {
+      "path": "src/RemakeCore/RemakeCore.csproj",
+      "bytes": 668,
+      "sha256": "acd7abb55b741737f8c3e3a7ed6b08cffd51ac00d6528dcf5b64536ef00ec2a6"
+    },
+    {
+      "path": "src/RemakeCore/Rendering/ContentRenderCommand.cs",
+      "bytes": 1597,
+      "sha256": "c6391a221937466924d187ed2edc7722b76d33d254f163a0770ed14b14473a4b"
+    },
+    {
+      "path": "src/RemakeCore/Rendering/ContentRenderCommandBuilder.cs",
+      "bytes": 4231,
+      "sha256": "a94b47c4ad13780a5456b7fa712bcea2ec9ae772d60884cbedf984f712c3b1b3"
+    },
+    {
+      "path": "src/RemakeCore/Rendering/ContentRenderCommandKind.cs",
+      "bytes": 298,
+      "sha256": "0e12a7120d034c6796b2660818df22efcf28c5458e81ddfbfe3b5782f4a16305"
+    },
+    {
+      "path": "src/RemakeCore/Rendering/ContentRenderCommandPlayer.cs",
+      "bytes": 1355,
+      "sha256": "1ca9a9f022f3929ba208eed2c643b7521f25373f2f18043349087016c1ec4c11"
+    },
+    {
+      "path": "src/RemakeCore/Rendering/IBattleRenderer.cs",
+      "bytes": 274,
+      "sha256": "d7b9920e369ab5a18c2cc6bacc61c1b6cbabcf7df3d579df3ac77c6a5659f042"
+    },
+    {
+      "path": "src/RemakeCore/Rendering/IContentRenderCommandSink.cs",
+      "bytes": 136,
+      "sha256": "9db87d589b8a4396f25b772f32ed362fd200510890504ee43363d138755bf691"
+    },
+    {
+      "path": "src/RemakePc/app.manifest",
+      "bytes": 393,
+      "sha256": "fcdb178ea3f3fd51bbaa54fbe28e0b4d67d2cef15522fd4935e613277d53c472"
+    },
+    {
+      "path": "src/RemakePc/DesktopUiRenderer.cs",
+      "bytes": 3585,
+      "sha256": "ce500c87ae4b9cd75f34bbe5f03b82f05f21c9ec9d3bc7f63abe828876e265d4"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalActionRefresh.cs",
+      "bytes": 18438,
+      "sha256": "955c619268c408794376b4f609b80ecdebc0e04d3ff3fe3a2154829da46cb69f"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalActorAnimation.cs",
+      "bytes": 8474,
+      "sha256": "bba04fdc9d7b52cf25d6b3c27c563f5ce5da61d018bb3b540118aa4a8059a11b"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalActorDisplay.cs",
+      "bytes": 5682,
+      "sha256": "a0650b5f29b51efc7dfcd7422eaaf4be1c37efd42ba9de5da85c4a78a41b67a8"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalActorFade.cs",
+      "bytes": 2840,
+      "sha256": "c0e4a5f59600256a088375c39aea22a23cb1216c00b836aa9306f5a2b9d8b0e4"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalActorPalettePulse.cs",
+      "bytes": 2069,
+      "sha256": "2437f72836c6ce677a185bc0ccae93434b8c4cd1f05f42ae3c3a2a9f4b23025e"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalActorShadows.cs",
+      "bytes": 2427,
+      "sha256": "746391656d96a1aeaff2cda5f1a6fa2b61959a3b19567f1142842a993ac48131"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalAuxiliaryActorAnimation.cs",
+      "bytes": 1607,
+      "sha256": "2437bd1b54816b7306871bf7c38c9384d9e832bcee57f53019cfdbc24ed42420"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalBackgroundAnimation.cs",
+      "bytes": 4966,
+      "sha256": "c3ac3a0e927ac91829a76f8fd0b5e8ba986c05a5ac4b8b5b7a8d2a6a16f95519"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleActionPresentation.cs",
+      "bytes": 4012,
+      "sha256": "b5cd1c71ab34bb425225c5e6b16a2fdfbac736a1981c11635558dd997eb95dbc"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleArithmetic.cs",
+      "bytes": 2668,
+      "sha256": "bc21177532dedd90d822e105535ec88d8731c4c31b3a7c3be3f8658092a2aab4"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleBackgroundInitialization.cs",
+      "bytes": 2657,
+      "sha256": "aabf7da38f758411509269a1fc171f63d513bca114c0ef070c2a201111446ad8"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleBackgroundUpload.cs",
+      "bytes": 1862,
+      "sha256": "c61ab46bd76fbca5ccb4d900806fb6c1181e8b876193709a46fa2ec681f5adba"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalBattleCamera.cs",
+      "bytes": 1303,
+      "sha256": "ac24db3502f81e5e9c04aac926ae3f11b7ab0603fea3b894351c5e4467d34304"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleCardRefresh.cs",
+      "bytes": 13280,
+      "sha256": "b285ef443ea5b424dfc499703addea53cd1a96b5e580b28d42e8af6b2bf7d47d"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleCompletion.cs",
+      "bytes": 12523,
+      "sha256": "a2df3b45fcae51ab7dd3401df8c1dab420bbbf9e25e93a00d16d79a1fe333667"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalBattleCopy.cs",
+      "bytes": 2540,
+      "sha256": "df312864cc0f7b827fb320e0890c6acee793e2f659c247c7c568daa23167ccb5"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleDamageCalculation.cs",
+      "bytes": 4801,
+      "sha256": "dec178f71bb0c8244225e4c1ba8f9d73979e3f14d5c9d7871b9a9cf6dc053807"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleEffectSetup.cs",
+      "bytes": 1498,
+      "sha256": "de49bc3569168fdb71a46dcd94a6060d193c1757766ae1a2d420eecda7185dd5"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleEntry.cs",
+      "bytes": 5732,
+      "sha256": "6aab26687ed13983cd496b742708c3aef170f4fb70c9d99ed710e66795eac1a9"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleExchange.Counterattack.cs",
+      "bytes": 3674,
+      "sha256": "fe7ce0b5907983f2570c1518c65fff6a5dc3d763b06217f595fe62d2dd9baca9"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleExchange.cs",
+      "bytes": 25253,
+      "sha256": "3d642323f1ef21a2a68b7c0fe16068e65269412540e309e238bd271f2a17e49f"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleFollowup.cs",
+      "bytes": 2821,
+      "sha256": "001a2b5fab406afcc0993832a897187f457861b8aadd5f28cc25a4024896b0ad"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleFollowupDecision.cs",
+      "bytes": 2504,
+      "sha256": "cf1426a332a2d1a1c1fcb232ac560e8c61cf5dc3e79154c31427c59be7f6f73b"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleFrameCommit.cs",
+      "bytes": 970,
+      "sha256": "9b8207b8aa5b284e89adcffb4098ae3915566999e32e9cc5db0332e157e587d0"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleGokuRoster.cs",
+      "bytes": 801,
+      "sha256": "3bdc10ea15999f4abfb0c9937494d78b9b2248f80532a616a7728c3d15de914d"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleGraphics.cs",
+      "bytes": 13418,
+      "sha256": "0c13cd6f827adafbb15295cc2eb6290e318a326912b4f1cdf66790be08de04b8"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleHitCalculation.cs",
+      "bytes": 5537,
+      "sha256": "69543fbbf26fbe67d7c7fce6e704c9aa3dac1694ee116413fa6d320f2857f32a"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/BattleUiReference/OriginalBattleHud.cs",
+      "bytes": 5987,
+      "sha256": "fde33863829b108f4aab479f070d7ec41b574db9860a03fdad4a8e40dfb0ff17"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleMenuRestoration.cs",
+      "bytes": 2736,
+      "sha256": "ab4c13283b2932f046615a31cc7a578e75b9f479ee80caf9f94d58454a1693a6"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleMessages.cs",
+      "bytes": 9012,
+      "sha256": "ffd41602ce33fd6175d9418f80490a1ac468c2fd013b210062638878b70aa0c1"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleMessageTiles.cs",
+      "bytes": 8749,
+      "sha256": "2432e52bc645e3a51fc6be77bdaa0eb0278e1f0182ce71ec1aca2d377227f6b4"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleNmi.cs",
+      "bytes": 788,
+      "sha256": "b1b1794fc121fd5e3f080793c3691f342de8b6850732ce2c443b3deda7dfac01"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleObjectPass.cs",
+      "bytes": 6719,
+      "sha256": "bbb3b57e24b633407281d73cd052f0d60250ba5ea5af40e706f88332364bdd12"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattlePartyPower.cs",
+      "bytes": 678,
+      "sha256": "53fb2fb59ff4f795fa5cbd95cbaeb1a366b851a832f22627083bd615fb0803da"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/PlanningReference/OriginalBattlePlanningDisplay.cs",
+      "bytes": 14932,
+      "sha256": "268f47423f5584899dc62021dcd1574dbc934dca7d4889286c0808aa5d5be3e3"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattlePlanningRoster.cs",
+      "bytes": 7021,
+      "sha256": "bf6f6492263dd4759c45bcca5e9e2a68ac775cc1f2f5af178c78dd2a52805a59"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattlePortrait.cs",
+      "bytes": 1458,
+      "sha256": "dccb3d2c5ad6586e78ca2d51ba6415bdb1c9cb87f438483c69bb0e7e185394c7"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattlePostSkill.cs",
+      "bytes": 2663,
+      "sha256": "ab8687d9486d7bf44a07940be746ea863dd40fbec678549f2786686af4372654"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattlePowerItem.cs",
+      "bytes": 1612,
+      "sha256": "b6f2f2378303180a69e39b006d4fd75bd1a89da6a906403452f0a483304c8406"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleResultApplication.cs",
+      "bytes": 5363,
+      "sha256": "d98fd1bb812f64f4f0a17d46a3ddee61e30256b4d354c2f7258d5493b2d82651"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleResultMessage.cs",
+      "bytes": 880,
+      "sha256": "75d0742c0eaf64a0bd062308159f22a27c36f7f188818a7418de2c7583434eb6"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleResultNumber.cs",
+      "bytes": 2019,
+      "sha256": "6fcae31df31c7e171e08909532824fe01b6d4d2e64f20ffbb39db9581b61f7c3"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleRewards.cs",
+      "bytes": 8407,
+      "sha256": "9ff26b7bc8ab68f8060b306f4f18e1601389df1adba7967a0d23bffb00c4a1dc",
+      "originalSha256": "d21da923503a6fa2418edcf641f6c3bc0254530d9207dd31d2c03a6ce3de0bcd",
+      "amendment": "docs/battle-drops.md"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleRoster.cs",
+      "bytes": 5202,
+      "sha256": "fcd50046b3c94bc0ea9398847c43e816bd8a40749586ac4749e2eaabbab0aa5f"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleScreenResources.cs",
+      "bytes": 2452,
+      "sha256": "52af0c0c01675be9e7f7898662a1d4ff2fd02d2ef93410f94b34f61cf1cdbacd"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleSelection.cs",
+      "bytes": 11961,
+      "sha256": "6ba203dd4582796665bc63736ab226b92f056776851bf416f81dab9abb667a9b"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleSelectionHud.cs",
+      "bytes": 3263,
+      "sha256": "a9595df93505a80480c87986860f5ab239019a11555585cfdfc6865c8106e9a3"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleSelectionMessage.cs",
+      "bytes": 3435,
+      "sha256": "7cfd394a136bf51cce9b54db138f35fd0dfc6583774fe977ef68ea4dac77c220"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleSelectionPolicy.cs",
+      "bytes": 6543,
+      "sha256": "b90d9591261fc6a3195cac8d3f9546e3d1190e4f105b832aa4c0bf86cc11b733"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleSelectionPresentation.cs",
+      "bytes": 2792,
+      "sha256": "453a2485c110101ca0d8c37146c4917ee0574e174da3a4196b790cd40122e6ea"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleSkillApplication.cs",
+      "bytes": 6311,
+      "sha256": "fc40d0d56acfd1a54f24428123ea34b2ae0d6dbcf3685988115fcd3ba857fed9"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleSkillSetup.cs",
+      "bytes": 4481,
+      "sha256": "ae257ddcc532022099163783f0f55c71dab0425ecbbf78575502498796029432"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleStoryController.cs",
+      "bytes": 7428,
+      "sha256": "8c557cc345828f4802e2320017160eaf2d1c570f8d9f6b549c567ed8ab512025"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleStoryReturn.cs",
+      "bytes": 2528,
+      "sha256": "ac57d07e78dc5df59c4ce56dd58e866f71bc779bbeeb12e5a0366b088c34a80a"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBattleTransition.cs",
+      "bytes": 2910,
+      "sha256": "38828df4fe76279dd9ae19db800b3f61a898b7f02c1fc77206a02494d797ff7c"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalBattleVisualScript.cs",
+      "bytes": 7491,
+      "sha256": "569761f64386f5853768816ca3229aebf3f30b6c223a8177ac1349a32ffcd9e8"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalBodySwitchExchangeState.cs",
+      "bytes": 23219,
+      "sha256": "ac2841fc9933223cb6edc20728e5c419393ce94e25114d6157ae1d3ca96a3392"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalCampaignRecords.cs",
+      "bytes": 4638,
+      "sha256": "059c090f938eba8c35844e9b28489b230da51c6592f89f435f8d095a9db288e3"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalCounterattackPresentation.cs",
+      "bytes": 6193,
+      "sha256": "5358b82e8424a8f1b802de5507cee0e06016a48daf12b614fdb8ee16748169ad"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalDivisionRegisters.cs",
+      "bytes": 1498,
+      "sha256": "a14a69e7463a33f9ab5e43503071a94f8ccdc0db3d87d8eefb1c9f6dd86c413c"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalDmaTransfers.cs",
+      "bytes": 11028,
+      "sha256": "c9aeb65dfa7fa1a0b6f8717d0869a48765be9a34f6d9366bc2de0d3a89a11835"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalEffectData.cs",
+      "bytes": 3172,
+      "sha256": "a7e086da1160c0e5ba69cf66daefe9ba624ebffc5b94ba103c5ab53ef5e948f4"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalEffectMessage.cs",
+      "bytes": 1492,
+      "sha256": "676b8145db860fa44a32c249bbd221273ce457f57c059c791f2147a0fded2701"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldBattleCleanup.cs",
+      "bytes": 2593,
+      "sha256": "8254fe32149af520b79306215da6d86e2528252bf2d74fad9d0802ddaf1d79e8"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldCardDraw.cs",
+      "bytes": 1487,
+      "sha256": "556c408b0c3d71190288d25400332697c9b05e2d6e6df6e9393b595e40164c2c"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldConversation.cs",
+      "bytes": 5485,
+      "sha256": "e776895c5242c76224aeb3375c35ddd651c561d849ec21247d4f7a1111d83134"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldEncounterData.cs",
+      "bytes": 7323,
+      "sha256": "eea4ad02e23df914efa7628f04e144024c33efa2364d51268f911e78b8c9fcf6"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldEncounters.cs",
+      "bytes": 6975,
+      "sha256": "d25d67f6765c7bcc34348fb81f344ed953c963fd37fe9d3122e84b053f1e9630"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldEncounterTransition.cs",
+      "bytes": 863,
+      "sha256": "f13d117b9a5e94e8e07d2ae22b78da8ea22970dcfa5df23f39fd69972bc22479"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldFlightTransition.cs",
+      "bytes": 3610,
+      "sha256": "9e6593b850e1134c06696573685809a2ad2593aac670255b2127937183599b47"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldGraphics.cs",
+      "bytes": 5014,
+      "sha256": "8044b04dd4b715c773d9e3db81db5e19e9ad80cc8f2436e945e8e53a54770c67"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldMap.cs",
+      "bytes": 6800,
+      "sha256": "1a9f5985ff02949121f7d456c8e76dfa02491f1181a20e7bd5620f8a86dff3ec"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldObjects.cs",
+      "bytes": 7986,
+      "sha256": "d66faa00e67815c0f6b6122ce6f1343095cd1df4b2f9c22129621d61e9716053"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldPartyStorage.cs",
+      "bytes": 1869,
+      "sha256": "7bbffb1f3bd32a211844c7be4dc285ef61b794b7e5d12ec57c1a772067908f59"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldScenePreparation.cs",
+      "bytes": 7980,
+      "sha256": "4571d2b07640b28f3ff5f12b3376d8e210141f4ac19ebcd884ea8326cabb2f6b"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/TitleReference/OriginalFieldSourceBus.cs",
+      "bytes": 7750,
+      "sha256": "8bc532c46ea91e3f17b5daffd6eb806a7864f277fb63982913ba7f6e6a7dc54e"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFieldStoryRestore.cs",
+      "bytes": 8161,
+      "sha256": "cab5fa37d856ef1485899089c299b2e1b59d608e9d512511de6047b8fa5d29ec"
+    },
+    {
+      "path": "tests/RemakeRuntime.Tests/Reference/OriginalFieldTerrain.cs",
+      "bytes": 4561,
+      "sha256": "f31f322b89fa62e63b51ab3b3548334d9791c4b1d9f1c7a83926df8bc4c0e7bc"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalFrameServices.cs",
+      "bytes": 6255,
+      "sha256": "d554cd576f0c9f3056e271dcf0c95ab02c1559252eacf4df9b2fead8bff5d504"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalGameData.cs",
+      "bytes": 10848,
+      "sha256": "fa34d006f7aaffa453b02d26c285e44cf8128a43a603b77232797d81d21a72f5"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalGraphicsDecompressor.cs",
+      "bytes": 2872,
+      "sha256": "7c0919f55536fe2795903878f7d7dff9cba2cafbd24af47d8c6a821bdb44d3de"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalGraphicsResourceLoader.cs",
+      "bytes": 4012,
+      "sha256": "0d3eb6e4bcafa7f0dda30bcbe4d09a28ca21482bcad9d53285393241a9d5bcfe"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalHealingService.cs",
+      "bytes": 1688,
+      "sha256": "2ff49148f2691855a0344b086eb773b2fa894966512dc2dfcb1bb6493bee1a65"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalHitMarkerAnimation.cs",
+      "bytes": 847,
+      "sha256": "4c31666e1268b7c294b64b85a3723bb000019dbeb29deba879f55da28e523cf8"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalImpactAnimation.cs",
+      "bytes": 45888,
+      "sha256": "e4354cce39d280fedd88dcdcbada26566f226341cc5ec2ef67ec9d7cc41d28a2",
+      "originalSha256": "cf61deea1269a20ec4c35da926637c1764e57b1bfaec864508035f3f95b0f5b9",
+      "independentAmendment": "docs/frieza-transformation.md",
+      "priorQualifiedSha256": "c55bff9a3084c873ea64862cc3b1f4755c6d0f725a9e4105eb18746527ccd10b",
+      "priorIndependentAmendment": "docs/recipient-animation-gates.md"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalInventory.cs",
+      "bytes": 2870,
+      "sha256": "a621e0aad8f0f65d9dd2cd813fd6cb974bd642b0dc614e1e2ddfd4a9434ebef8"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalItem00HpApply.cs",
+      "bytes": 986,
+      "sha256": "636f17fb10746238a2fd5d57bd23314e3b3d25cc7ee761efbf428e4590462c9b"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/JumpScreenReference/OriginalKingKaiSceneFourBattlePreparation.cs",
+      "bytes": 2498,
+      "sha256": "4059e1b37b954774f726131cf3bc9a74485b18e1f72683dc202a2425c6d9a927"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/JumpScreenReference/OriginalKingKaiSceneFourEntryTail.cs",
+      "bytes": 2334,
+      "sha256": "dffbdee5e2e5cad4ea689db0af02cca6234cf0fff94c62d75d1b18bd32482a94"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/PlanningReference/OriginalKingKaiTrainingContext.cs",
+      "bytes": 630,
+      "sha256": "10f881fec9a9b1e024dec914ddaec29b4453c05c19dbdd3b2a1e039e53299dcd"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/FinalIntroReference/OriginalLayerWindow.cs",
+      "bytes": 816,
+      "sha256": "fdb6ccd8a0097f046dd80917cc6124e4439531ac1e7762292ca62a6f60b21a31"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalMessageEvents.cs",
+      "bytes": 4936,
+      "sha256": "79282c5c3b9a5c2207b13dc6c7172350ad86b811b59c99162c533eb1803e5035"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalMessageWindows.cs",
+      "bytes": 4893,
+      "sha256": "466a61923ab53347d34d704ea48a67f5d9c68d038dcc2877fc926f765763cae1"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalMode0Renderer.cs",
+      "bytes": 11930,
+      "sha256": "3141debb9abf26ce51354f3c7da4ace126125091721521e4c951cc126e41861b"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/BattleUiReference/OriginalMode1Renderer.cs",
+      "bytes": 715,
+      "sha256": "f7f97fac1a1f7f4865a193a32ef1907de2b454210bcdf92f5e7b8b4465b8e4a9"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/FinalIntroReference/OriginalMode7LineCompositor.cs",
+      "bytes": 3474,
+      "sha256": "71c2fa28a8e0cd64e2cdfb02c54fa9e7461d746f3bace7f7663f1719511ac0df"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/FinalIntroReference/OriginalMode7Renderer.cs",
+      "bytes": 3854,
+      "sha256": "2f951fc7f4d4dd47a1ec58dfc5505cf5bce5ef667f7003df1a0678778975e250"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalNamekCaveBoulder.cs",
+      "bytes": 3480,
+      "sha256": "c3ca4d1f98391028f49ff2d2155165c5c986b6b4622ad54cc6549f999781e6ed"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalNamekCaveFieldEvent.cs",
+      "bytes": 1493,
+      "sha256": "acc5fcc6549de5823894ee285912cc7545811d5fe26b7e429776c791714c5a80"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalNamekFieldEvents.cs",
+      "bytes": 1649,
+      "sha256": "9e948e8813f8951315ed297e274756bbd284b70471d17f1707414fa72408654b"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalOamPorts.cs",
+      "bytes": 2571,
+      "sha256": "aa12a4324963361f6c39b561dcb0ccee2d9fe981654bd57a475b0ce0c44d05b9"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalObjectAnimation.cs",
+      "bytes": 3225,
+      "sha256": "bae06c0892d4d30d54594988ab5f684036279e6a631d6b923c87d814081253d3"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalOpeningHdma.cs",
+      "bytes": 3918,
+      "sha256": "e7972b5398b83705d9109f69be138f1773f4943cb74e21b5b409e656b79bed59"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalPaletteAnimation.cs",
+      "bytes": 6368,
+      "sha256": "dae538d2645bc609b52a2f3f86a7969afe96c0514e0c2d9e377dd7fb71c0ead8"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AutoReference/OriginalPlanningCardAnimation.cs",
+      "bytes": 3405,
+      "sha256": "54e1cba66bb6e42e45eae7d946b113a7d2b11245a588f42933f90f9d9f5cb8eb"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/BattleUiReference/OriginalPlanningMenuArtwork.cs",
+      "bytes": 12549,
+      "sha256": "0cf648ea019ad2c1306e867b791fffe2bebe5406a0d6fb861c1be1cafdce3a4a"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalPlayerConstruction.cs",
+      "bytes": 2545,
+      "sha256": "a6ed03647c9071c4fc575f73e08c1102fdf7614e06915ee571f8f00478738812"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalPlayerLevelProgression.cs",
+      "bytes": 4586,
+      "sha256": "65dbc9ed67b1c18a27d849c7fd903f0e72459c5ecabbd9fe6d92b0b748dc4153"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalPpuColorMath.cs",
+      "bytes": 761,
+      "sha256": "c31a40652c18e89dbb6243e48d2ed7ae36cd2f519cc48a387e93b1fdd3765996"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/FinalIntroReference/OriginalPpuCompositionRaster.cs",
+      "bytes": 1687,
+      "sha256": "8e7bb05e0c91c5f970bb795a00fc8d987e1215d1f20542debdec71c041de6395"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalPurpleCometSelection.cs",
+      "bytes": 5147,
+      "sha256": "cfe029d60f75a607b0551e1968a336c05da23fcd93c4724e2ad1990344487300"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AutoReference/OriginalRaditzAutoCards.cs",
+      "bytes": 6762,
+      "sha256": "ef4ef6619f6e130f8718a00a4064d89942e0c1e8561014a1d7bd8b3555913cfd"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalRetainedBattleFrame.cs",
+      "bytes": 8483,
+      "sha256": "a6fe35f9bb370d03d9c12e1984f14b1b295d730c0147ad2c4adb1e9f4f4587c7"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalShop.cs",
+      "bytes": 3563,
+      "sha256": "b0240e6e953b2f5932937c2df13fbac4a31575af216bca0186ccb7bf723429f6"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalSoundQueue.cs",
+      "bytes": 805,
+      "sha256": "a43c8ccc7ecc30c6ab5d4776f4b7b9cef836f747267e7708e5528f63588990ca"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalSpiritBombPlanning.cs",
+      "bytes": 2608,
+      "sha256": "319195c638013a7cc3309612b96c2b1fb5f431500963632075ea72804505530b"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalSpriteLayerRenderer.cs",
+      "bytes": 3276,
+      "sha256": "7d7235024e2c3e058b27251414e24646998d7a03ef1d06505754cb2f473e615d"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalSpriteLayoutWriter.cs",
+      "bytes": 5907,
+      "sha256": "9e505f53424501f56f52d91ff9c44791db8fa4c6faaa730970b22ffc5d17cfda"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalSpritePipeline.cs",
+      "bytes": 10923,
+      "sha256": "6771b8acde9036d84dc98320bd30859899b3e57328db21e6022d75963ef7170f"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalStoryTileLayout.cs",
+      "bytes": 2215,
+      "sha256": "fdb1f42630032b48584bd5f09cf14cf105445e5f0b533211df2732d5ef0566c8"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalTileMapBuffer.cs",
+      "bytes": 1648,
+      "sha256": "bf2f56426caa01b43ec431962a5b5e2e313052f5da243cb5c5e5e955448d799a"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalTimedObjectAnimation.cs",
+      "bytes": 3463,
+      "sha256": "3f2e9503af121601bd12de5824930150a109098c396af8af1fa5d62064cfe911"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalTrainingBattleInitialization.cs",
+      "bytes": 2387,
+      "sha256": "283c2c50d395ccf241600534ee48f30876b6d1f24e682f509eb32b0f2480f4dd"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalTrainingRenderer.cs",
+      "bytes": 4178,
+      "sha256": "ff4c3f5c468c7f52721c12eb58891c7dc0a59115735dabc78866ceee89ed5a9e"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalUiPortraits.cs",
+      "bytes": 3385,
+      "sha256": "bcc3efe059e0e152a1159206d5af8032009892f81850f3d184ec4108cb5dd065"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/Decoders/OriginalVideoMemory.cs",
+      "bytes": 3051,
+      "sha256": "cda498ec13ed5111e3ae9eea9595e03db7b3158fc417e8903d00a6772965c48e"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/AnimationReference/OriginalVideoTransfers.cs",
+      "bytes": 5062,
+      "sha256": "9aae6cb4fc1616633b3772c72f9610052b474fa010c42302329fbfb52c178375"
+    },
+    {
+      "path": "tools/RemakeDataCompiler/HumanTrainingReference/OriginalYajirobeAssist.cs",
+      "bytes": 3677,
+      "sha256": "f5f89619e2e24033ff68ad2a107c2bb8c6116ed8906452bd2f32336c1a708e5a"
+    }
+  ]
+}

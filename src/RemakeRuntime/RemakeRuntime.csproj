@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><ProjectReference Include="../RemakeCore/RemakeCore.csproj" /></ItemGroup>
+  <ItemGroup><Compile Include="../../examples/ContentExample/*.cs" Link="ContentExample/%(Filename)%(Extension)" /></ItemGroup>
+</Project>

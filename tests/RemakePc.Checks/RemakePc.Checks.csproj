@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Studio and gameplay checks. Builds the game sources plus the checks in
+       this folder into RemakePc.Checks.exe. The released game excludes them. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationManifest>../../src/RemakePc/app.manifest</ApplicationManifest>
+    <DefineConstants>$(DefineConstants);LOTSS_CHECKS</DefineConstants>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/RemakePc/*.cs" />
+    <ProjectReference Include="../../src/RemakeRuntime/RemakeRuntime.csproj" />
+    <PackageReference Include="Raylib-cs" Version="8.1.0" />
+    <EmbeddedResource Include="../../examples/ContentExample/StoryExample.cs" LogicalName="ContentExample.StoryExample.cs" />
+    <EmbeddedResource Include="../../examples/pc-mod/*.json" LogicalName="PcModTemplate.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

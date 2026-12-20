@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>DbzLotss.RemakeCore</PackageId>
+    <Title>LotSS Remake Core</Title>
+    <Description>Asset-free, engine-neutral battle mechanics and content-pack runtime APIs for remake projects using original user-provided assets.</Description>
+    <PackageTags>game;remake;content-pack;battle;engine-neutral</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="..\..\NOTICE.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

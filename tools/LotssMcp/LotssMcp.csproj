@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build the same application sources in a separate assembly. No test
+       entry point, SDK or server files are part of RemakePc's publish graph. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <StartupObject>DbzLotss.RemakePc.Worker</StartupObject>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);LOTSS_MCP</DefineConstants>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/RemakePc/*.cs" />
+    <ProjectReference Include="../../src/RemakeRuntime/RemakeRuntime.csproj" />
+    <PackageReference Include="Raylib-cs" Version="8.1.0" />
+    <EmbeddedResource Include="../../examples/ContentExample/StoryExample.cs" LogicalName="ContentExample.StoryExample.cs" />
+    <EmbeddedResource Include="../../examples/pc-mod/*.json" LogicalName="PcModTemplate.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

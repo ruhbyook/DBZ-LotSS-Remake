@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0-windows7.0": {
+      "Raylib-cs": {
+        "type": "Direct",
+        "requested": "[8.1.0, )",
+        "resolved": "8.1.0",
+        "contentHash": "5BH1IoueW/47PjykoD5rHSQGkfG/0ROdv1Lj/LiJ+m/KBmDAmDRyXRpgS/qOZL6ScIMtnY5nG31dQ58y/VVXUg=="
+      },
+      "DbzLotss.RemakeCore": {
+        "type": "Project"
+      },
+      "remakeruntime": {
+        "type": "Project",
+        "dependencies": {
+          "DbzLotss.RemakeCore": "[1.4.4, )"
+        }
+      }
+    },
+    "net8.0-windows7.0/win-x64": {
+      "Raylib-cs": {
+        "type": "Direct",
+        "requested": "[8.1.0, )",
+        "resolved": "8.1.0",
+        "contentHash": "5BH1IoueW/47PjykoD5rHSQGkfG/0ROdv1Lj/LiJ+m/KBmDAmDRyXRpgS/qOZL6ScIMtnY5nG31dQ58y/VVXUg=="
+      }
+    }
+  }
+}

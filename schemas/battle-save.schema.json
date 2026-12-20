@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/remake-core-public-kit/battle-save.schema.json",
+  "title": "Remake Core Public Kit Battle Save",
+  "description": "Engine-neutral active battle save-state schema for remake hosts using RemakeCore. The file stores IDs and gameplay state only; hosts should keep renderer, input, and platform data separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "packId",
+    "encounterRef",
+    "activeSide",
+    "playerCharacterRefs",
+    "opponentCharacterRefs",
+    "playerRecords",
+    "opponentRecords"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "formatVersion": {
+      "const": "1.0.0"
+    },
+    "packId": {
+      "$ref": "#/$defs/id"
+    },
+    "encounterRef": {
+      "$ref": "#/$defs/optionalId"
+    },
+    "activeSide": {
+      "type": "string",
+      "enum": [
+        "player",
+        "opponent"
+      ]
+    },
+    "scenarioId": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "battleFlowFlags": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "battleModeFlags": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "attackScaleModifier": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "card9AttackScaleState": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "bodySwitchState": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "firstSideKoMarker": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "secondSideKoMarker": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "defeatedPartyBits": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "powerUpOnceMask": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "galickGunOnceMask": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "stagedGalickGunMask": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "kaiokenState": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "spiritBombState": {
+      "$ref": "#/$defs/byte",
+      "default": 0
+    },
+    "bodySwitchSourceSide": {
+      "$ref": "#/$defs/optionalSide"
+    },
+    "bodySwitchSourceIndex": {
+      "$ref": "#/$defs/optionalIndex"
+    },
+    "bodySwitchTargetSide": {
+      "$ref": "#/$defs/optionalSide"
+    },
+    "bodySwitchTargetIndex": {
+      "$ref": "#/$defs/optionalIndex"
+    },
+    "bodySwitchSourceSnapshot": {
+      "$ref": "#/$defs/optionalBattleRecord"
+    },
+    "bodySwitchTargetSnapshot": {
+      "$ref": "#/$defs/optionalBattleRecord"
+    },
+    "eventTokens": {
+      "$ref": "#/$defs/idArray"
+    },
+    "globalFlags": {
+      "$ref": "#/$defs/idArray"
+    },
+    "globalCounters": {
+      "$ref": "#/$defs/counterMap"
+    },
+    "playerCharacterRefs": {
+      "$ref": "#/$defs/idList"
+    },
+    "opponentCharacterRefs": {
+      "$ref": "#/$defs/idList"
+    },
+    "playerRecords": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/battleRecord"
+      }
+    },
+    "opponentRecords": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/battleRecord"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,95}$"
+    },
+    "optionalId": {
+      "oneOf": [
+        {
+          "const": ""
+        },
+        {
+          "$ref": "#/$defs/id"
+        }
+      ]
+    },
+    "optionalSide": {
+      "type": "string",
+      "enum": [
+        "",
+        "player",
+        "opponent"
+      ],
+      "default": ""
+    },
+    "optionalIndex": {
+      "type": "integer",
+      "minimum": -1,
+      "default": -1
+    },
+    "idArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "idList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "default": []
+    },
+    "counterMap": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "default": {}
+    },
+    "byte": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "optionalBattleRecord": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/battleRecord"
+        }
+      ],
+      "default": null
+    },
+    "battleRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slotFlags",
+        "cardRef",
+        "currentHp",
+        "currentKi",
+        "maxKi",
+        "attack",
+        "defense",
+        "speed",
+        "baseBattlePower",
+        "effectiveBattlePower",
+        "maxHp",
+        "defenseScale",
+        "priorityValue",
+        "actionRef",
+        "actionCursor",
+        "cardAttack",
+        "cardDefense",
+        "mode",
+        "control",
+        "statusCounter",
+        "originalStatusGate",
+        "favoriteCardStyle",
+        "actionMetadata",
+        "actionScale",
+        "cardLinkedActionScale",
+        "currentEffectId",
+        "statuses",
+        "flags"
+      ],
+      "properties": {
+        "slotFlags": {
+          "$ref": "#/$defs/byte"
+        },
+        "cardRef": {
+          "$ref": "#/$defs/id"
+        },
+        "queuedCardRef": {
+          "$ref": "#/$defs/id"
+        },
+        "currentHp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currentKi": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxKi": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defense": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "speed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baseBattlePower": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "effectiveBattlePower": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxHp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defenseScale": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "priorityValue": {
+          "$ref": "#/$defs/byte"
+        },
+        "actionRef": {
+          "$ref": "#/$defs/optionalId"
+        },
+        "actionCursor": {
+          "$ref": "#/$defs/byte"
+        },
+        "cardAttack": {
+          "$ref": "#/$defs/byte"
+        },
+        "cardDefense": {
+          "$ref": "#/$defs/byte"
+        },
+        "mode": {
+          "$ref": "#/$defs/byte"
+        },
+        "control": {
+          "$ref": "#/$defs/byte"
+        },
+        "statusCounter": {
+          "$ref": "#/$defs/byte"
+        },
+        "originalStatusGate": {
+          "$ref": "#/$defs/byte"
+        },
+        "favoriteCardStyle": {
+          "$ref": "#/$defs/byte"
+        },
+        "actionMetadata": {
+          "$ref": "#/$defs/byte"
+        },
+        "actionScale": {
+          "$ref": "#/$defs/byte"
+        },
+        "cardLinkedActionScale": {
+          "$ref": "#/$defs/byte"
+        },
+        "currentEffectId": {
+          "$ref": "#/$defs/byte"
+        },
+        "statuses": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "default": {}
+        },
+        "flags": {
+          "$ref": "#/$defs/idArray"
+        }
+      }
+    }
+  }
+}

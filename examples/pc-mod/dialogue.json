@@ -1,0 +1,14 @@
+{
+  "intro": [
+    "Example mod loaded!\nGoku has a blue outfit.",
+    "His starting HP is 120.\nEdit the JSON and PNGs,\nthen restart the game."
+  ],
+  "replacements": [
+    {
+      "script": 49,
+      "operation": 0,
+      "page": 0,
+      "text": "Nothing here. This line\ncomes from the mod."
+    }
+  ]
+}

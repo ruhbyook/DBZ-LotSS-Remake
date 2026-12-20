@@ -1,0 +1,1676 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/remake-core-public-kit/content-pack.schema.json",
+  "title": "Remake Core Public Kit Content Pack",
+  "description": "Asset-free manifest schema for user-created remake content packs. The manifest stores IDs, metadata, gameplay records, and relative paths to user-provided assets only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "characters",
+    "cards",
+    "actions",
+    "effects",
+    "sprites",
+    "sounds"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/character"
+      },
+      "default": []
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/card"
+      },
+      "default": []
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/action"
+      },
+      "default": []
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/effect"
+      },
+      "default": []
+    },
+    "sprites": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sprite"
+      },
+      "default": []
+    },
+    "sounds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sound"
+      },
+      "default": []
+    },
+    "encounters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/encounter"
+      },
+      "default": []
+    },
+    "maps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/map"
+      },
+      "default": []
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      },
+      "default": []
+    },
+    "shops": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shop"
+      },
+      "default": []
+    },
+    "levelCurves": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/levelCurve"
+      },
+      "default": []
+    },
+    "encounterTables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/encounterTable"
+      },
+      "default": []
+    },
+    "campaigns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/campaign"
+      },
+      "default": []
+    },
+    "stories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/story"
+      },
+      "default": []
+    },
+    "behaviors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/behavior"
+      },
+      "default": []
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "Stable lowercase identifier. Use a pack namespace prefix such as pack.item_id."
+    },
+    "idArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 260,
+      "description": "Path relative to the content pack root. Do not use URLs, drive letters, absolute paths, or parent-directory traversal.",
+      "allOf": [
+        {
+          "not": {
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+          }
+        },
+        {
+          "not": {
+            "pattern": "^(?:/|\\\\|[A-Za-z]:)"
+          }
+        },
+        {
+          "not": {
+            "pattern": "(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)"
+          }
+        }
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "maxItems": 32,
+      "uniqueItems": true,
+      "default": []
+    },
+    "referenceMap": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/id"
+      },
+      "default": {}
+    },
+    "nonNegativeInt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999
+    },
+    "statBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hp": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "ki": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "attack": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "defense": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "speed": {
+          "$ref": "#/$defs/nonNegativeInt"
+        }
+      },
+      "default": {}
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "consumable",
+            "equipment",
+            "key",
+            "card",
+            "quest",
+            "material",
+            "custom"
+          ]
+        },
+        "price": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "sellPrice": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "maxStack": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999,
+          "default": 99
+        },
+        "spriteRef": {
+          "$ref": "#/$defs/id"
+        },
+        "soundRef": {
+          "$ref": "#/$defs/id"
+        },
+        "effectRefs": {
+          "$ref": "#/$defs/idArray"
+        },
+        "equipSlot": {
+          "type": "string",
+          "enum": [
+            "weapon",
+            "armor",
+            "accessory",
+            "support"
+          ]
+        },
+        "statModifiers": {
+          "$ref": "#/$defs/statBlock"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "shop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "currencyName": {
+          "type": "string",
+          "maxLength": 40,
+          "default": "currency"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shopEntry"
+          },
+          "default": []
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "shopEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemRef"
+      ],
+      "properties": {
+        "itemRef": {
+          "$ref": "#/$defs/id"
+        },
+        "price": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "stock": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "requirementFlag": {
+          "$ref": "#/$defs/id"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "levelCurve": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "levels"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "characterRef": {
+          "$ref": "#/$defs/id"
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/levelCurveEntry"
+          },
+          "minItems": 1
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "levelCurveEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "experience"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "experience": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999
+        },
+        "battlePower": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999
+        },
+        "rage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "stats": {
+          "$ref": "#/$defs/statBlock"
+        },
+        "actionRefs": {
+          "$ref": "#/$defs/idArray"
+        },
+        "cardRefs": {
+          "$ref": "#/$defs/idArray"
+        }
+      }
+    },
+    "encounterTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "entries"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/encounterTableEntry"
+          },
+          "minItems": 1
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "encounterTableEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "encounterRef"
+      ],
+      "properties": {
+        "encounterRef": {
+          "$ref": "#/$defs/id"
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999,
+          "default": 1
+        },
+        "requirementFlag": {
+          "$ref": "#/$defs/id"
+        },
+        "minLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "maxLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "startScriptRef",
+        "scripts"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "startScriptRef": {
+          "$ref": "#/$defs/id"
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/campaignScript"
+          },
+          "default": []
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "campaignScript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/campaignStep"
+          },
+          "default": []
+        }
+      }
+    },
+    "campaignStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "dialogue",
+            "setFlag",
+            "clearFlag",
+            "grantItem",
+            "grantCurrency",
+            "startEncounter",
+            "openShop",
+            "moveMap",
+            "choice",
+            "jump",
+            "end",
+            "custom"
+          ]
+        },
+        "speakerRef": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "requirementFlag": {
+          "$ref": "#/$defs/id"
+        },
+        "setFlag": {
+          "$ref": "#/$defs/id"
+        },
+        "clearFlag": {
+          "$ref": "#/$defs/id"
+        },
+        "scriptRef": {
+          "$ref": "#/$defs/id"
+        },
+        "encounterRef": {
+          "$ref": "#/$defs/id"
+        },
+        "shopRef": {
+          "$ref": "#/$defs/id"
+        },
+        "mapRef": {
+          "$ref": "#/$defs/id"
+        },
+        "nodeRef": {
+          "$ref": "#/$defs/id"
+        },
+        "itemRef": {
+          "$ref": "#/$defs/id"
+        },
+        "quantity": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "currency": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/campaignChoice"
+          },
+          "default": []
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "campaignChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "scriptRef"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "scriptRef": {
+          "$ref": "#/$defs/id"
+        },
+        "requirementFlag": {
+          "$ref": "#/$defs/id"
+        },
+        "setFlag": {
+          "$ref": "#/$defs/id"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "startScriptRef",
+        "scripts"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "startScriptRef": {
+          "$ref": "#/$defs/id"
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/storyScript"
+          },
+          "default": []
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "storyScript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "instructions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "instructions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/storyInstruction"
+          },
+          "default": []
+        }
+      }
+    },
+    "storyInstruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "say",
+            "wait",
+            "setFlag",
+            "clearFlag",
+            "label",
+            "goto",
+            "branchIfFlag",
+            "branchIfNotFlag",
+            "jumpScript",
+            "end"
+          ]
+        },
+        "speakerRef": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "flagId": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/id"
+        },
+        "scriptRef": {
+          "$ref": "#/$defs/id"
+        },
+        "waitMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600000
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "packId",
+        "name",
+        "version",
+        "license"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "packId": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:[-+][0-9A-Za-z.-]+)?$"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "packId",
+              "version"
+            ],
+            "properties": {
+              "packId": {
+                "$ref": "#/$defs/id"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^(?:0|[1-9]\\d*|[xX*])(?:\\.(?:0|[1-9]\\d*|[xX*])){0,2}$"
+              },
+              "optional": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          },
+          "default": []
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "playable",
+            "enemy",
+            "support",
+            "neutral"
+          ]
+        },
+        "stats": {
+          "$ref": "#/$defs/statBlock"
+        },
+        "spriteRefs": {
+          "$ref": "#/$defs/referenceMap"
+        },
+        "soundRefs": {
+          "$ref": "#/$defs/referenceMap"
+        },
+        "cardRefs": {
+          "$ref": "#/$defs/idArray"
+        },
+        "actionRefs": {
+          "$ref": "#/$defs/idArray"
+        },
+        "behaviorRef": {
+          "$ref": "#/$defs/id"
+        },
+        "attackCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 1,
+          "description": "Number of consecutive attacks performed when this character submits a single action."
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "suit": {
+          "$ref": "#/$defs/id"
+        },
+        "battlePower": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999
+        },
+        "kiCost": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "actionRefs": {
+          "$ref": "#/$defs/idArray"
+        },
+        "effectRefs": {
+          "$ref": "#/$defs/idArray"
+        },
+        "spriteRef": {
+          "$ref": "#/$defs/id"
+        },
+        "soundRef": {
+          "$ref": "#/$defs/id"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "target"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "physical",
+            "energy",
+            "status",
+            "support",
+            "movement",
+            "transform",
+            "custom"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "kiCost": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -999,
+          "maximum": 999
+        },
+        "selectorMetadata": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 0,
+          "description": "Optional runtime side-data byte copied to battle record +$1D."
+        },
+        "damageScale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 0,
+          "description": "Optional runtime side-data byte copied to battle record +$1E for generic damage scaling."
+        },
+        "effectRefs": {
+          "$ref": "#/$defs/idArray"
+        },
+        "spriteRefs": {
+          "$ref": "#/$defs/referenceMap"
+        },
+        "soundRefs": {
+          "$ref": "#/$defs/referenceMap"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "damage",
+            "healing",
+            "stat-modifier",
+            "status",
+            "resource",
+            "transform",
+            "summon",
+            "presentation",
+            "custom"
+          ]
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "durationTurns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "stacking": {
+          "type": "string",
+          "enum": [
+            "replace",
+            "stack",
+            "refresh",
+            "ignore"
+          ]
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effectOperation"
+          },
+          "default": []
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "effectOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "modifyHp",
+            "modifyKi",
+            "modifyStat",
+            "applyStatus",
+            "clearStatus",
+            "spawnSprite",
+            "playSound",
+            "runEffect",
+            "wait",
+            "setFlag",
+            "clearFlag",
+            "setControlBits",
+            "setStatHalfPlusQuarter",
+            "applyStatusCounter",
+            "applySharedStatusCounter",
+            "transferHpQuarter",
+            "knockOut",
+            "copyQueuedCardAndMultiplyBattlePower",
+            "restoreQueuedCardAndDivideBattlePower",
+            "copyStrongestEligiblePlayerRecord",
+            "boostRandomActiveOpponentDefense",
+            "drainKiByDivisorTable",
+            "boostBattlePowerHalfOrQuarterOnce",
+            "setKaiokenState",
+            "runAttackScaleModifierPrepass",
+            "setCard9AttackScaleStateBits",
+            "runCard9AttackScaleGate",
+            "runBattleHealPresentation",
+            "stageSupportHpRecoveryTarget",
+            "applySupportHpRecoveryStep",
+            "stageSupportKiRecoveryTarget",
+            "applySupportKiRecoveryStep",
+            "runRoshiSupportBoostSetup",
+            "runBulmaSupportCompactSetup",
+            "runMrPopoSupportCompactSetup",
+            "runPuarSupportFlag",
+            "runKaioSupportSwapAndLoop",
+            "runSpiritBombChargeGate",
+            "runSpiritBombChargeProgress",
+            "clearSpiritBombChargeState",
+            "runBodySwitchPrepass",
+            "runBodySwitchExecutor",
+            "stageBodySwitchSwap",
+            "restoreBodySwitchStagedRecords",
+            "setGlobalFlag",
+            "setGlobalFlagIfActiveCardEquals",
+            "clearGlobalFlag",
+            "setGlobalCounter",
+            "setGlobalCounterIfActiveCardEquals",
+            "incrementGlobalCounter",
+            "clearGlobalCounter"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "stat": {
+          "type": "string",
+          "enum": [
+            "hp",
+            "ki",
+            "attack",
+            "defense",
+            "defenseScale",
+            "speed",
+            "battlePower"
+          ]
+        },
+        "cardId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": -999999,
+          "maximum": 999999
+        },
+        "bitMask": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "bonusAmount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "randomMask": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "randomEquals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "percent": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "statusId": {
+          "$ref": "#/$defs/id"
+        },
+        "flagId": {
+          "$ref": "#/$defs/id"
+        },
+        "effectRef": {
+          "$ref": "#/$defs/id"
+        },
+        "spriteRef": {
+          "$ref": "#/$defs/id"
+        },
+        "soundRef": {
+          "$ref": "#/$defs/id"
+        },
+        "durationTurns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600000
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "target": {
+      "type": "string",
+      "enum": [
+        "self",
+        "source",
+        "target",
+        "ally",
+        "opponent",
+        "all-allies",
+        "all-opponents",
+        "all-combatants",
+        "all-records",
+        "field"
+      ]
+    },
+    "sprite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "path"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "single",
+            "sheet",
+            "atlas",
+            "animation",
+            "portrait",
+            "ui"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": [
+            "image/png",
+            "image/webp",
+            "image/jpeg"
+          ]
+        },
+        "frameWidth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "frameHeight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frameRect"
+          },
+          "default": []
+        },
+        "animations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/animation"
+          },
+          "default": []
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "frameRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "pivotX": {
+          "type": "number",
+          "minimum": -4096,
+          "maximum": 4096,
+          "default": 0
+        },
+        "pivotY": {
+          "type": "number",
+          "minimum": -4096,
+          "maximum": 4096,
+          "default": 0
+        }
+      }
+    },
+    "animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "frameIndexes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "frameIndexes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 240,
+          "default": 12
+        },
+        "loop": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "sound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "path"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "sfx",
+            "music",
+            "voice",
+            "ambient",
+            "ui"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": [
+            "audio/ogg",
+            "audio/wav",
+            "audio/mpeg",
+            "audio/flac"
+          ]
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "loop": {
+          "type": "boolean",
+          "default": false
+        },
+        "startMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600000,
+          "default": 0
+        },
+        "endMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600000
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "encounter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "playerRefs",
+        "opponentRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "playerRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "opponentRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "rewards": {
+          "$ref": "#/$defs/encounterRewards"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "encounterRewards": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "experience": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "currency": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "flagRefs": {
+          "$ref": "#/$defs/idArray"
+        },
+        "statBonuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/encounterStatReward"
+          },
+          "default": []
+        },
+        "characterExperience": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/encounterCharacterExperience"
+          },
+          "default": []
+        }
+      },
+      "default": {}
+    },
+    "encounterStatReward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characterRef",
+        "stats"
+      ],
+      "properties": {
+        "characterRef": {
+          "$ref": "#/$defs/id"
+        },
+        "stats": {
+          "$ref": "#/$defs/statBlock"
+        }
+      }
+    },
+    "encounterCharacterExperience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characterRef",
+        "amount"
+      ],
+      "properties": {
+        "characterRef": {
+          "$ref": "#/$defs/id"
+        },
+        "amount": {
+          "$ref": "#/$defs/nonNegativeInt"
+        }
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "startNodeRef": {
+          "$ref": "#/$defs/id"
+        },
+        "backgroundSpriteRef": {
+          "$ref": "#/$defs/id"
+        },
+        "musicSoundRef": {
+          "$ref": "#/$defs/id"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mapNode"
+          },
+          "default": []
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mapRoute"
+          },
+          "default": []
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "mapNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "start",
+            "battle",
+            "story",
+            "shop",
+            "rest",
+            "choice",
+            "custom"
+          ]
+        },
+        "x": {
+          "type": "integer",
+          "minimum": -999999,
+          "maximum": 999999
+        },
+        "y": {
+          "type": "integer",
+          "minimum": -999999,
+          "maximum": 999999
+        },
+        "encounterRef": {
+          "$ref": "#/$defs/id"
+        },
+        "setFlagOnEncounterComplete": {
+          "$ref": "#/$defs/id"
+        },
+        "spriteRef": {
+          "$ref": "#/$defs/id"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "mapRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromNodeRef",
+        "toNodeRef"
+      ],
+      "properties": {
+        "fromNodeRef": {
+          "$ref": "#/$defs/id"
+        },
+        "toNodeRef": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "oneWay": {
+          "type": "boolean",
+          "default": false
+        },
+        "requirementFlag": {
+          "$ref": "#/$defs/id"
+        },
+        "setFlag": {
+          "$ref": "#/$defs/id"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rules"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/behaviorRule"
+          }
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        }
+      }
+    },
+    "behaviorRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "condition",
+        "action"
+      ],
+      "properties": {
+        "condition": {
+          "type": "string",
+          "enum": [
+            "always",
+            "selfHpBelowPercent",
+            "selfKiAtLeast",
+            "chance",
+            "flagSet",
+            "flagClear"
+          ]
+        },
+        "threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        "flagId": {
+          "$ref": "#/$defs/id"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "useAction",
+            "preferTag",
+            "highestKiCost",
+            "lowestKiCost",
+            "cursorFallback"
+          ]
+        },
+        "actionRef": {
+          "$ref": "#/$defs/id"
+        },
+        "tag": {
+          "$ref": "#/$defs/id"
+        },
+        "targetSelector": {
+          "type": "string",
+          "enum": [
+            "default",
+            "self",
+            "firstAlive",
+            "lowestHpEnemy",
+            "highestHpEnemy"
+          ]
+        }
+      }
+    }
+  }
+}

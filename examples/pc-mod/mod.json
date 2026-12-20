@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "id": "example-mod",
+  "name": "Blue Goku example",
+  "stats": "stats.json",
+  "dialogue": "dialogue.json",
+  "sprites": "sprites.json",
+  "skipOpening": true
+}

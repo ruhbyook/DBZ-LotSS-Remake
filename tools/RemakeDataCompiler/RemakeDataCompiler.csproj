@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <!-- Offline converter and decoder reference; nothing here enters RemakePc. -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/RemakeRuntime/RemakeRuntime.csproj" />
+  </ItemGroup>
+</Project>

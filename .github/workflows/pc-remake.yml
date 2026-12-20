@@ -1,0 +1,20 @@
+name: Independent PC remake
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pc-remake-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  managed-pc-build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: 10.0.x
+      - name: Build independent PC projects and run pure mechanics checks
+        shell: pwsh
+        run: ./scripts/verify-pc.ps1

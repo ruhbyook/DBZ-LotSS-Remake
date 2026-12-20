@@ -1,0 +1,258 @@
+{
+  "$schema": "../schemas/content-pack.schema.json",
+  "metadata": {
+    "schemaVersion": "1.0.0",
+    "packId": "example.core",
+    "name": "Example Core",
+    "version": "0.1.0",
+    "authors": [
+      "Example Author"
+    ],
+    "license": "CC0-1.0",
+    "description": "Minimal asset-free example content pack using placeholder user-owned asset paths."
+  },
+  "characters": [
+    {
+      "id": "example.hero",
+      "role": "playable",
+      "stats": {
+        "hp": 100,
+        "ki": 20,
+        "attack": 12,
+        "defense": 8,
+        "speed": 6
+      },
+      "spriteRefs": {
+        "battle": "example.hero.battle",
+        "portrait": "example.hero.portrait"
+      },
+      "cardRefs": [
+        "example.card.power_1"
+      ],
+      "actionRefs": [
+        "example.energy_beam"
+      ]
+    },
+    {
+      "id": "example.enemy",
+      "role": "enemy",
+      "stats": {
+        "hp": 80,
+        "ki": 10,
+        "attack": 8,
+        "defense": 6,
+        "speed": 4
+      },
+      "spriteRefs": {
+        "battle": "example.enemy.battle"
+      },
+      "cardRefs": [
+        "example.card.quick_1"
+      ],
+      "actionRefs": [
+        "example.quick_strike"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "example.card.power_1",
+      "rank": 1,
+      "suit": "example.suit.power",
+      "battlePower": 10,
+      "kiCost": 0,
+      "actionRefs": [
+        "example.energy_beam"
+      ]
+    },
+    {
+      "id": "example.card.quick_1",
+      "rank": 1,
+      "suit": "example.suit.strike",
+      "battlePower": 8,
+      "kiCost": 0,
+      "actionRefs": [
+        "example.quick_strike"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "example.energy_beam",
+      "type": "energy",
+      "target": "opponent",
+      "kiCost": 4,
+      "selectorMetadata": 1,
+      "damageScale": 12,
+      "effectRefs": [
+        "example.energy_beam.damage"
+      ],
+      "spriteRefs": {
+        "projectile": "example.energy_beam.sprite"
+      },
+      "soundRefs": {
+        "cast": "example.energy_beam.sound"
+      }
+    },
+    {
+      "id": "example.quick_strike",
+      "type": "physical",
+      "target": "opponent",
+      "kiCost": 0,
+      "selectorMetadata": 2,
+      "damageScale": 8,
+      "effectRefs": [
+        "example.quick_strike.damage"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "example.energy_beam.damage",
+      "kind": "damage",
+      "operations": [
+        {
+          "op": "playSound",
+          "soundRef": "example.energy_beam.sound"
+        },
+        {
+          "op": "spawnSprite",
+          "spriteRef": "example.energy_beam.sprite"
+        },
+        {
+          "op": "wait",
+          "durationMs": 120
+        },
+        {
+          "op": "modifyHp",
+          "target": "target",
+          "amount": -12
+        }
+      ]
+    },
+    {
+      "id": "example.quick_strike.damage",
+      "kind": "damage",
+      "operations": [
+        {
+          "op": "modifyHp",
+          "target": "target",
+          "amount": -6
+        }
+      ]
+    }
+  ],
+  "sprites": [
+    {
+      "id": "example.hero.battle",
+      "kind": "sheet",
+      "path": "sprites/hero-battle.png",
+      "mimeType": "image/png",
+      "frameWidth": 64,
+      "frameHeight": 64
+    },
+    {
+      "id": "example.hero.portrait",
+      "kind": "portrait",
+      "path": "sprites/hero-portrait.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "example.enemy.battle",
+      "kind": "sheet",
+      "path": "sprites/enemy-battle.png",
+      "mimeType": "image/png",
+      "frameWidth": 64,
+      "frameHeight": 64
+    },
+    {
+      "id": "example.energy_beam.sprite",
+      "kind": "animation",
+      "path": "sprites/energy-beam.png",
+      "mimeType": "image/png",
+      "frameWidth": 32,
+      "frameHeight": 32
+    }
+  ],
+  "sounds": [
+    {
+      "id": "example.energy_beam.sound",
+      "kind": "sfx",
+      "path": "sounds/energy-beam.wav",
+      "mimeType": "audio/wav",
+      "volume": 0.8
+    }
+  ],
+  "encounters": [
+    {
+      "id": "example.encounter.training",
+      "name": "Training Battle",
+      "playerRefs": [
+        "example.hero"
+      ],
+      "opponentRefs": [
+        "example.enemy"
+      ],
+      "rewards": {
+        "experience": 25,
+        "currency": 3,
+        "flagRefs": [
+          "example.flag.training_reward"
+        ],
+        "statBonuses": [
+          {
+            "characterRef": "example.hero",
+            "stats": {
+              "attack": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "maps": [
+    {
+      "id": "example.map.training",
+      "name": "Training Map",
+      "startNodeRef": "example.node.start",
+      "nodes": [
+        {
+          "id": "example.node.start",
+          "name": "Start",
+          "kind": "start",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "example.node.training",
+          "name": "Training Battle",
+          "kind": "battle",
+          "x": 1,
+          "y": 0,
+          "encounterRef": "example.encounter.training",
+          "setFlagOnEncounterComplete": "example.flag.training_complete"
+        },
+        {
+          "id": "example.node.reward",
+          "name": "Reward",
+          "kind": "story",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "routes": [
+        {
+          "fromNodeRef": "example.node.start",
+          "toNodeRef": "example.node.training",
+          "label": "Training"
+        },
+        {
+          "fromNodeRef": "example.node.training",
+          "toNodeRef": "example.node.reward",
+          "label": "Reward",
+          "requirementFlag": "example.flag.training_complete"
+        }
+      ]
+    }
+  ]
+}

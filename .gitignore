@@ -1,0 +1,140 @@
+# Build products and package output (at every project depth).
+**/bin/
+**/obj/
+**/generated/
+**/artifacts/
+**/TestResults/
+**/coverage/
+**/node_modules/
+**/wwwroot/vendor/
+/build/
+/dist/
+/publish/
+/packages/
+/installed-packs/
+/packs/
+
+# Local game data, captures, player profiles and diagnostics.
+/local/
+/roms/
+/saves/
+/captures/
+/diagnostics/
+*.smc
+*.sfc
+*.swc
+*.fig
+*.nes
+*.gba
+*.gbc
+*.spc
+*.srm
+*.sav
+*.state
+*.state.json
+*.desktop.json
+*.campaign.json
+lotss-campaign*.json
+desktop-settings.json
+*.ips
+*.bps
+*.ups
+*.xdelta
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.dmp
+*.log
+*.tmp
+*.bak
+
+# Generated binaries, native compiler intermediates and archives.
+*.exe
+*.dll
+*.pdb
+*.obj
+*.o
+*.a
+*.lib
+*.exp
+*.ilk
+*.pch
+*.so
+*.dylib
+*.nupkg
+*.snupkg
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# Source-only repository: extracted media stays local.
+*.png
+*.bmp
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.spc
+*.vgm
+*.mid
+*.m4a
+*.ttf
+
+# Credentials, editor state and machine-specific files.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.aws/
+.codex/
+.vs/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+**/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Converted PC assets and new domain saves remain local.
+*.pcdata
+*.rgba
+*.pcsave.json
+
+# Decoded audio assets are distributed with builds, never source commits.
+*.pcaudio
+*.pcm
+
+# Local QA captures and assisted test saves must never enter source control.
+/qa-evidence/
+
+# Per-player control and speed preferences.
+keyboard.json
+fast-forward.json
+
+# Keep public prose in two documents; other Markdown stays local.
+*.md
+!/README.md
+!/NOTICE.md
+
+# Private launchers for local Studio projects.
+/Play Android Saga.cmd
+/Play Content Example.cmd
+
+# Internal progress tracking stays local, like the other working notes.
+/docs/pc-remake-progress.json
+/docs/pc-campaign-requirements.json

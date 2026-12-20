@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework><OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms><ImplicitUsings>disable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile><RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../examples/ContentExample/StoryExample.cs" LogicalName="ContentExample.StoryExample.cs" />
+    <EmbeddedResource Include="../../examples/pc-mod/*.json" LogicalName="PcModTemplate.%(Filename)%(Extension)" />
+    <ProjectReference Include="../RemakeRuntime/RemakeRuntime.csproj" />
+    <PackageReference Include="Raylib-cs" Version="8.1.0" />
+    <None Include="../../licenses/raylib-cs-Zlib.txt" Link="licenses/raylib-cs-Zlib.txt" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../licenses/raylib-Zlib.txt" Link="licenses/raylib-Zlib.txt" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Use the SDK's Windows host directly so Studio can relaunch this same
+       executable with arguments, without a shell or a second process. -->
+  <Target Name="CreateReleaseLauncher" AfterTargets="Publish" Condition="'$(ReleaseLauncher)' != ''">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)"
+                   AppHostDestinationPath="$(ReleaseLauncher)"
+                   AppBinaryName="Game\$(AssemblyName)$(TargetExt)"
+                   IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+                   WindowsGraphicalUserInterface="true" />
+  </Target>
+</Project>

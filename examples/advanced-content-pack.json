@@ -1,0 +1,703 @@
+{
+  "$schema": "../schemas/content-pack.schema.json",
+  "metadata": {
+    "schemaVersion": "1.0.0",
+    "packId": "authoring.advanced",
+    "name": "Advanced Authoring Example",
+    "version": "0.1.0",
+    "authors": [
+      "Example Author"
+    ],
+    "license": "CC0-1.0",
+    "description": "Asset-free recipe pack showing multiple actions, nested effects, status changes, map flags, rewards, and renderer-facing asset refs."
+  },
+  "characters": [
+    {
+      "id": "authoring.hero",
+      "role": "playable",
+      "stats": {
+        "hp": 120,
+        "ki": 10,
+        "attack": 14,
+        "defense": 7,
+        "speed": 6
+      },
+      "spriteRefs": {
+        "battle": "authoring.hero.battle",
+        "portrait": "authoring.hero.portrait"
+      },
+      "cardRefs": [
+        "authoring.card.hero_tactics"
+      ],
+      "actionRefs": [
+        "authoring.focus",
+        "authoring.combo_strike",
+        "authoring.burst_beam"
+      ]
+    },
+    {
+      "id": "authoring.guardian",
+      "role": "enemy",
+      "stats": {
+        "hp": 95,
+        "ki": 12,
+        "attack": 9,
+        "defense": 7,
+        "speed": 5
+      },
+      "spriteRefs": {
+        "battle": "authoring.guardian.battle"
+      },
+      "cardRefs": [
+        "authoring.card.guardian_pattern"
+      ],
+      "actionRefs": [
+        "authoring.claw",
+        "authoring.taunt"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "authoring.card.hero_tactics",
+      "rank": 2,
+      "suit": "authoring.suit.focus",
+      "battlePower": 12,
+      "kiCost": 0,
+      "actionRefs": [
+        "authoring.focus",
+        "authoring.combo_strike",
+        "authoring.burst_beam"
+      ]
+    },
+    {
+      "id": "authoring.card.guardian_pattern",
+      "rank": 1,
+      "suit": "authoring.suit.pressure",
+      "battlePower": 8,
+      "kiCost": 0,
+      "actionRefs": [
+        "authoring.claw",
+        "authoring.taunt"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "authoring.focus",
+      "type": "support",
+      "target": "self",
+      "kiCost": 0,
+      "selectorMetadata": 16,
+      "damageScale": 0,
+      "effectRefs": [
+        "authoring.focus.effect"
+      ],
+      "spriteRefs": {
+        "aura": "authoring.focus.aura"
+      },
+      "soundRefs": {
+        "charge": "authoring.focus.sound"
+      }
+    },
+    {
+      "id": "authoring.combo_strike",
+      "type": "physical",
+      "target": "opponent",
+      "kiCost": 0,
+      "selectorMetadata": 17,
+      "damageScale": 10,
+      "effectRefs": [
+        "authoring.combo.effect"
+      ],
+      "spriteRefs": {
+        "impact": "authoring.combo.slash"
+      },
+      "soundRefs": {
+        "impact": "authoring.combo.sound"
+      }
+    },
+    {
+      "id": "authoring.burst_beam",
+      "type": "energy",
+      "target": "opponent",
+      "kiCost": 8,
+      "selectorMetadata": 18,
+      "damageScale": 18,
+      "effectRefs": [
+        "authoring.burst.effect"
+      ],
+      "spriteRefs": {
+        "beam": "authoring.burst.beam"
+      },
+      "soundRefs": {
+        "cast": "authoring.burst.sound"
+      }
+    },
+    {
+      "id": "authoring.claw",
+      "type": "physical",
+      "target": "opponent",
+      "kiCost": 0,
+      "selectorMetadata": 32,
+      "damageScale": 7,
+      "effectRefs": [
+        "authoring.claw.effect"
+      ],
+      "spriteRefs": {
+        "impact": "authoring.claw.slash"
+      },
+      "soundRefs": {
+        "impact": "authoring.claw.sound"
+      }
+    },
+    {
+      "id": "authoring.taunt",
+      "type": "status",
+      "target": "opponent",
+      "kiCost": 0,
+      "selectorMetadata": 33,
+      "damageScale": 0,
+      "effectRefs": [
+        "authoring.taunt.effect"
+      ],
+      "soundRefs": {
+        "voice": "authoring.taunt.sound"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "id": "authoring.focus.effect",
+      "kind": "resource",
+      "operations": [
+        {
+          "op": "playSound",
+          "soundRef": "authoring.focus.sound"
+        },
+        {
+          "op": "spawnSprite",
+          "spriteRef": "authoring.focus.aura"
+        },
+        {
+          "op": "modifyStat",
+          "target": "self",
+          "stat": "attack",
+          "amount": 3
+        },
+        {
+          "op": "modifyKi",
+          "target": "self",
+          "amount": 4
+        },
+        {
+          "op": "applyStatus",
+          "target": "self",
+          "statusId": "authoring.status.focused",
+          "durationTurns": 2
+        },
+        {
+          "op": "wait",
+          "durationMs": 90
+        }
+      ]
+    },
+    {
+      "id": "authoring.combo.effect",
+      "kind": "damage",
+      "operations": [
+        {
+          "op": "playSound",
+          "soundRef": "authoring.combo.sound"
+        },
+        {
+          "op": "spawnSprite",
+          "spriteRef": "authoring.combo.slash"
+        },
+        {
+          "op": "modifyHp",
+          "target": "target",
+          "amount": -14
+        },
+        {
+          "op": "runEffect",
+          "effectRef": "authoring.combo.bleed"
+        }
+      ]
+    },
+    {
+      "id": "authoring.combo.bleed",
+      "kind": "status",
+      "operations": [
+        {
+          "op": "applyStatus",
+          "target": "target",
+          "statusId": "authoring.status.bleeding",
+          "durationTurns": 3
+        },
+        {
+          "op": "modifyHp",
+          "target": "target",
+          "amount": -4
+        }
+      ]
+    },
+    {
+      "id": "authoring.burst.effect",
+      "kind": "damage",
+      "operations": [
+        {
+          "op": "playSound",
+          "soundRef": "authoring.burst.sound"
+        },
+        {
+          "op": "spawnSprite",
+          "spriteRef": "authoring.burst.beam"
+        },
+        {
+          "op": "wait",
+          "durationMs": 140
+        },
+        {
+          "op": "modifyKi",
+          "target": "self",
+          "amount": -8
+        },
+        {
+          "op": "modifyHp",
+          "target": "target",
+          "amount": -28
+        },
+        {
+          "op": "clearStatus",
+          "target": "self",
+          "statusId": "authoring.status.focused"
+        }
+      ]
+    },
+    {
+      "id": "authoring.claw.effect",
+      "kind": "damage",
+      "operations": [
+        {
+          "op": "playSound",
+          "soundRef": "authoring.claw.sound"
+        },
+        {
+          "op": "spawnSprite",
+          "spriteRef": "authoring.claw.slash"
+        },
+        {
+          "op": "modifyHp",
+          "target": "target",
+          "amount": -8
+        }
+      ]
+    },
+    {
+      "id": "authoring.taunt.effect",
+      "kind": "status",
+      "operations": [
+        {
+          "op": "playSound",
+          "soundRef": "authoring.taunt.sound"
+        },
+        {
+          "op": "applyStatus",
+          "target": "target",
+          "statusId": "authoring.status.shaken",
+          "durationTurns": 2
+        },
+        {
+          "op": "modifyStat",
+          "target": "target",
+          "stat": "defense",
+          "amount": -1
+        },
+        {
+          "op": "setFlag",
+          "target": "target",
+          "flagId": "authoring.flag.taunted"
+        }
+      ]
+    }
+  ],
+  "sprites": [
+    {
+      "id": "authoring.hero.battle",
+      "kind": "sheet",
+      "path": "sprites/hero-battle.png",
+      "mimeType": "image/png",
+      "frameWidth": 64,
+      "frameHeight": 64
+    },
+    {
+      "id": "authoring.hero.portrait",
+      "kind": "portrait",
+      "path": "sprites/hero-portrait.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "authoring.guardian.battle",
+      "kind": "sheet",
+      "path": "sprites/guardian-battle.png",
+      "mimeType": "image/png",
+      "frameWidth": 64,
+      "frameHeight": 64
+    },
+    {
+      "id": "authoring.focus.aura",
+      "kind": "animation",
+      "path": "sprites/focus-aura.png",
+      "mimeType": "image/png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "pivotX": 24,
+          "pivotY": 42
+        },
+        {
+          "x": 48,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "pivotX": 24,
+          "pivotY": 42
+        },
+        {
+          "x": 96,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "pivotX": 24,
+          "pivotY": 42
+        }
+      ],
+      "animations": [
+        {
+          "id": "authoring.anim.focus.loop",
+          "frameIndexes": [
+            0,
+            1,
+            2
+          ],
+          "fps": 12,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "id": "authoring.combo.slash",
+      "kind": "animation",
+      "path": "sprites/combo-slash.png",
+      "mimeType": "image/png",
+      "frameWidth": 32,
+      "frameHeight": 32
+    },
+    {
+      "id": "authoring.burst.beam",
+      "kind": "animation",
+      "path": "sprites/burst-beam.png",
+      "mimeType": "image/png",
+      "frameWidth": 48,
+      "frameHeight": 24
+    },
+    {
+      "id": "authoring.claw.slash",
+      "kind": "animation",
+      "path": "sprites/claw-slash.png",
+      "mimeType": "image/png",
+      "frameWidth": 32,
+      "frameHeight": 32
+    },
+    {
+      "id": "authoring.map.background",
+      "kind": "single",
+      "path": "sprites/map-background.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "authoring.map.camp",
+      "kind": "ui",
+      "path": "sprites/map-camp.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "authoring.map.duel",
+      "kind": "ui",
+      "path": "sprites/map-duel.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "authoring.map.reward",
+      "kind": "ui",
+      "path": "sprites/map-reward.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "sounds": [
+    {
+      "id": "authoring.focus.sound",
+      "kind": "sfx",
+      "path": "sounds/focus.wav",
+      "mimeType": "audio/wav",
+      "volume": 0.75
+    },
+    {
+      "id": "authoring.combo.sound",
+      "kind": "sfx",
+      "path": "sounds/combo.wav",
+      "mimeType": "audio/wav",
+      "volume": 0.9
+    },
+    {
+      "id": "authoring.burst.sound",
+      "kind": "sfx",
+      "path": "sounds/burst.wav",
+      "mimeType": "audio/wav",
+      "volume": 0.85
+    },
+    {
+      "id": "authoring.claw.sound",
+      "kind": "sfx",
+      "path": "sounds/claw.wav",
+      "mimeType": "audio/wav",
+      "volume": 0.85
+    },
+    {
+      "id": "authoring.taunt.sound",
+      "kind": "voice",
+      "path": "sounds/taunt.wav",
+      "mimeType": "audio/wav",
+      "volume": 0.8
+    },
+    {
+      "id": "authoring.map.music",
+      "kind": "music",
+      "path": "sounds/map-theme.ogg",
+      "mimeType": "audio/ogg",
+      "volume": 0.6,
+      "loop": true
+    }
+  ],
+  "encounters": [
+    {
+      "id": "authoring.encounter.guardian_duel",
+      "name": "Guardian Duel",
+      "playerRefs": [
+        "authoring.hero"
+      ],
+      "opponentRefs": [
+        "authoring.guardian"
+      ],
+      "rewards": {
+        "experience": 50,
+        "currency": 10,
+        "flagRefs": [
+          "authoring.flag.duel_reward"
+        ],
+        "statBonuses": [
+          {
+            "characterRef": "authoring.hero",
+            "stats": {
+              "hp": 5,
+              "ki": 2,
+              "attack": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "maps": [
+    {
+      "id": "authoring.map.training_path",
+      "name": "Training Path",
+      "startNodeRef": "authoring.node.camp",
+      "backgroundSpriteRef": "authoring.map.background",
+      "musicSoundRef": "authoring.map.music",
+      "nodes": [
+        {
+          "id": "authoring.node.camp",
+          "name": "Camp",
+          "kind": "start",
+          "x": 0,
+          "y": 0,
+          "spriteRef": "authoring.map.camp"
+        },
+        {
+          "id": "authoring.node.duel",
+          "name": "Guardian Duel",
+          "kind": "battle",
+          "x": 1,
+          "y": 0,
+          "encounterRef": "authoring.encounter.guardian_duel",
+          "setFlagOnEncounterComplete": "authoring.flag.duel_complete",
+          "spriteRef": "authoring.map.duel"
+        },
+        {
+          "id": "authoring.node.reward",
+          "name": "Reward",
+          "kind": "story",
+          "x": 2,
+          "y": 0,
+          "spriteRef": "authoring.map.reward"
+        }
+      ],
+      "routes": [
+        {
+          "fromNodeRef": "authoring.node.camp",
+          "toNodeRef": "authoring.node.duel",
+          "label": "Challenge"
+        },
+        {
+          "fromNodeRef": "authoring.node.duel",
+          "toNodeRef": "authoring.node.reward",
+          "label": "Claim Reward",
+          "requirementFlag": "authoring.flag.duel_complete",
+          "setFlag": "authoring.flag.reward_path_seen"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "authoring.item.focus_capsule",
+      "name": "Focus Capsule",
+      "kind": "consumable",
+      "price": 12,
+      "sellPrice": 6,
+      "maxStack": 9,
+      "effectRefs": [
+        "authoring.focus.effect"
+      ]
+    }
+  ],
+  "shops": [
+    {
+      "id": "authoring.shop.camp",
+      "name": "Camp Supplies",
+      "entries": [
+        {
+          "itemRef": "authoring.item.focus_capsule",
+          "price": 12
+        }
+      ]
+    }
+  ],
+  "levelCurves": [
+    {
+      "id": "authoring.curve.hero",
+      "characterRef": "authoring.hero",
+      "levels": [
+        {
+          "level": 1,
+          "experience": 0,
+          "stats": {
+            "hp": 120,
+            "ki": 10,
+            "attack": 14,
+            "defense": 7,
+            "speed": 6
+          }
+        },
+        {
+          "level": 2,
+          "experience": 50,
+          "stats": {
+            "hp": 125,
+            "ki": 12,
+            "attack": 15,
+            "defense": 7,
+            "speed": 6
+          },
+          "actionRefs": [
+            "authoring.burst_beam"
+          ],
+          "cardRefs": [
+            "authoring.card.hero_tactics"
+          ]
+        }
+      ]
+    }
+  ],
+  "encounterTables": [
+    {
+      "id": "authoring.encounter_table.training_path",
+      "name": "Training Path Encounters",
+      "entries": [
+        {
+          "encounterRef": "authoring.encounter.guardian_duel",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "authoring.campaign.main",
+      "name": "Main Campaign",
+      "startScriptRef": "authoring.script.camp",
+      "scripts": [
+        {
+          "id": "authoring.script.camp",
+          "steps": [
+            {
+              "id": "authoring.step.camp_intro",
+              "kind": "dialogue",
+              "speakerRef": "authoring.hero",
+              "text": "Prepare for the guardian duel."
+            },
+            {
+              "id": "authoring.step.camp_choice",
+              "kind": "choice",
+              "choices": [
+                {
+                  "label": "Challenge the guardian",
+                  "scriptRef": "authoring.script.guardian_duel",
+                  "setFlag": "authoring.flag.challenge_accepted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "authoring.script.guardian_duel",
+          "steps": [
+            {
+              "id": "authoring.step.grant_focus",
+              "kind": "grantItem",
+              "itemRef": "authoring.item.focus_capsule",
+              "quantity": 1
+            },
+            {
+              "id": "authoring.step.shop",
+              "kind": "openShop",
+              "shopRef": "authoring.shop.camp"
+            },
+            {
+              "id": "authoring.step.encounter",
+              "kind": "startEncounter",
+              "encounterRef": "authoring.encounter.guardian_duel"
+            },
+            {
+              "id": "authoring.step.map_reward",
+              "kind": "moveMap",
+              "mapRef": "authoring.map.training_path",
+              "nodeRef": "authoring.node.reward"
+            },
+            {
+              "id": "authoring.step.end",
+              "kind": "end"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
